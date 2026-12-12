@@ -1,0 +1,10 @@
+# 복사: .dev.vars (커밋하지 마세요). 최소 32자 이상의 무작위 비밀 값.
+ADMIN_TOKEN=replace-with-a-random-secret-of-at-least-32-characters
+
+# Search Console API 활성화 후 속성 읽기 권한이 있는 Google 계정의
+# offline OAuth 토큰 (scope: https://www.googleapis.com/auth/webmasters.readonly)
+# URL 속성은 끝 슬래시까지, 도메인 속성은 sc-domain:도메인 형식입니다.
+GSC_SITE=
+GSC_CLIENT_ID=
+GSC_CLIENT_SECRET=
+GSC_REFRESH_TOKEN=

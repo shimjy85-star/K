@@ -1,0 +1,15 @@
+@import url('https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;500;600;700&display=swap');
+@import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css');
+@import "tailwindcss";
+@source "../page.tsx";
+
+@theme {
+  --font-sans: 'Pretendard', sans-serif;
+  --font-serif: 'Noto Serif KR', serif;
+}
+body { margin: 0; background: #F8F7F4; color: #1E293B; font-family: var(--font-sans); }
+button, summary { cursor: pointer; }
+:focus-visible { outline: 2px solid #C5A059; outline-offset: 4px; }
+.field { width: 100%; border: 1px solid #cbd5e1; padding: .75rem; background: white; font-size: .875rem; }
+.action { display: inline-flex; justify-content: center; align-items: center; gap: .5rem; padding: .85rem 1.25rem; background: #0F172A; color: white; font-size: .875rem; }
+.action:disabled { opacity: .5; cursor: wait; }

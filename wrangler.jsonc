@@ -1,0 +1,17 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "pohang-yewon",
+  "main": "worker/index.ts",
+  "compatibility_date": "2026-12-12",
+  "assets": {
+    "directory": "./out",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api", "/api/*", "/obituary/*"]
+  },
+  "d1_databases": [{
+    "binding": "DB",
+    "database_name": "pohang-yewon-db",
+    "database_id": "7ede7394-83b1-418a-ab65-4426e98c2237",
+    "migrations_dir": "migrations"
+  }]
+}

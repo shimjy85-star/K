@@ -1,0 +1,10 @@
+{
+  "name": "포항 장례 웹사이트",
+  "image": "mcr.microsoft.com/devcontainers/javascript-node:1-24-bookworm",
+  "postCreateCommand": "npm ci",
+  "forwardPorts": [3000, 8787],
+  "portsAttributes": {
+    "3000": { "label": "페이지 편집 미리보기", "onAutoForward": "notify" },
+    "8787": { "label": "D1 통합 미리보기", "onAutoForward": "notify" }
+  }
+}

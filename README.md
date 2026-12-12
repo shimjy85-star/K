@@ -1,5 +1,13 @@
 # 포항예원상조 · Cloudflare D1 연동
 
+## 다른 기기에서 이어서 작업하기
+
+[K 저장소의 Codespaces](https://github.com/codespaces?repository_id=1493730295)에서 작업 공간을 열면 처음 생성할 때 Node와 패키지가 준비됩니다. 같은 작업 공간을 다시 열면 편집 중인 파일도 이어서 사용할 수 있습니다.
+
+- 메인 화면을 편집할 때는 터미널에서 `npm run dev`를 실행하고 **Ports → 3000**을 엽니다. 저장하면 미리보기에 반영됩니다.
+- 전환 기록과 부고장까지 확인할 때는 `npm run preview:local`을 실행하고 **Ports → 8787**을 엽니다. 이 명령은 정적 빌드와 개발용 D1 마이그레이션을 실행합니다. 관리자 기능에는 해당 작업 공간의 `.dev.vars`에 설정한 `ADMIN_TOKEN`이 필요합니다.
+- 다른 체크아웃에서도 변경 사항을 받으려면 작업이 끝날 때 커밋하고 푸시하세요.
+
 Next.js App Router + Tailwind CSS + React 프론트를 정적 export로 빌드하고, Cloudflare Worker가 `/api/*`를 처리합니다. DB 바인딩은 `DB`입니다. Workers Static Assets와 Pages Advanced Mode 배포를 모두 지원합니다. SSR·Next API Route·OpenNext 어댑터는 사용하지 않습니다.
 
 ## 구현 화면

@@ -1,7 +1,7 @@
 import { notices } from "../../../lib/notice-sources";
 import { Directions } from "../../../components/directions";
 import { notFound } from "next/navigation";
-import { halls } from "../../../lib/halls";
+import { halls, venueMap } from "../../../lib/halls";
 import { GuideCall } from "../../funeral-guide/phone";
 
 export const dynamicParams = false;
@@ -41,7 +41,7 @@ export default async function Facility(props: Props) {
     {notices.some(n=>n.slug===h.slug)&&<a className="mt-4 inline-block underline" href={"/funeral-homes/board/#"+h.slug}>빈소 현황·부고 확인하기 ↗</a>}
     <div className="my-5 grid gap-3 sm:grid-cols-2">
       <a className="action" href={"tel:"+h.phone}>시설 문의 {h.phone}</a>
-      <a className="border border-slate-400 p-3 text-center" href={"https://map.naver.com/p/search/"+encodeURIComponent(h.address)}>네이버 지도에서 위치 보기</a>
+      <a className="border border-slate-400 p-3 text-center" href={venueMap(h)}>네이버 지도에서 위치 보기</a>
     </div>
     <p className="text-sm leading-6 text-slate-600">주소와 연락처는 <a className="underline" href="https://www.gb.go.kr/Main/open_contents/section/ftc/page.do?LARGE_CODE=1130&MEDIUM_CODE=40&SMALL_CODE=150&mnu_uid=16490">경상북도 2025년 1월 시설 목록</a> 기준입니다. 출발 전 시설에 빈소 호실과 출입구를 확인하세요.</p>
     {h.slug === "medical-center" && <a className="mt-5 block underline" href="/cost/#facility-cost">포항의료원 일반실과 안치실 사용료 계산하기</a>}

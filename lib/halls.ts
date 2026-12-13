@@ -1,3 +1,8 @@
+export function venueMap(h:{slug:string;address:string}){
+  return h.slug==="city" ? "https://map.naver.com/p/search/"+encodeURIComponent("포항시티병원장례식장")+"/place/35470655?entry=pll"
+    : "https://map.naver.com/p/search/"+encodeURIComponent(h.address);
+}
+
 // 경상북도 장례식장 현황 2025-01-01 기준
 export const halls = [
   ["semyung", "포항세명기독병원장례식장", "남구", "상공로 120", "289-1919"],

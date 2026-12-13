@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { ArrowUpRight, MapPin, Phone, Search } from "lucide-react";
-import { halls } from "../../lib/halls";
+import { halls, venueMap } from "../../lib/halls";
 import { crematoria } from "../../lib/crematoria";
 import { Directions } from "../../components/directions";
 
@@ -30,7 +30,7 @@ export default function Directory({cremation=false}:{cremation?:boolean}) {
   const words = query.trim().split(/\s+/).map(normalize);
   const results = (cremation?crematoria:halls).filter(h => {
     if (area !== "전체" && h.area !== area) return false;
-    const text = normalize(h.name + h.address + ("alias" in h && "district" in h ? h.alias + " " + h.district : ""));
+    const text = normalize("포항" + h.name + h.address + ("alias" in h && "district" in h ? h.alias + " " + h.district : ""));
     return words.every(word => text.includes(word) ||
       text.replace(/병원/g, "").includes(word) ||
       (word.length > 3 && word.endsWith("장례식장") && text.includes(word.slice(0,-4))));
@@ -61,7 +61,7 @@ export default function Directory({cremation=false}:{cremation?:boolean}) {
         <div className="my-3"><Directions hall={h}/></div>
         <div className="flex gap-2 text-sm">
           <a className="flex min-h-12 grow items-center justify-center gap-2 bg-[#14243a] text-white" href={"tel:"+h.phone}><Phone size={15} strokeWidth={1.25}/>{h.phone}</a>
-          <a className="flex items-center gap-1 border border-slate-300 px-3" href={"https://map.naver.com/p/search/"+encodeURIComponent(h.address)}><MapPin size={16} strokeWidth={1.25}/>지도</a>
+          <a className="flex items-center gap-1 border border-slate-300 px-3" href={venueMap(h)}><MapPin size={16} strokeWidth={1.25}/>지도</a>
         </div>
       </article>)}
     </div>

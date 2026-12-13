@@ -1,9 +1,10 @@
 import Directory from "./directory";
 import { GuideCall } from "../funeral-guide/phone";
 
+const title="포항 장례식장 11곳 | 빈소 현황·시설 비용·전화번호";
+const description="포항 장례식장별 대표전화와 네이버 지도에서 위치를 확인하세요. 빈소 사용료, 안치료와 입관실 비용을 문의할 때 필요한 질문을 안내합니다.";
 export const metadata = {
-  title: "포항 장례식장 11곳 | 북구·남구 주소와 전화번호",
-  description: "포항 장례식장별 대표전화와 네이버 지도에서 위치를 확인하세요. 빈소 사용료, 안치료와 입관실 비용을 문의할 때 필요한 질문을 안내합니다.",
+  title:{absolute:title}, description, openGraph:{title,description,locale:"ko_KR"},
   ...(process.env.SITE_URL && {alternates:{canonical:new URL("/funeral-homes/",process.env.SITE_URL).href}}),
 };
 
@@ -23,6 +24,12 @@ export default function Homes() {
     </header>
     <div className="mx-auto max-w-6xl px-5 pb-16 md:px-10">
       <Directory />
+      <nav aria-label="장례식장 이용 안내" className="mt-7 grid gap-3 border-t pt-5 text-sm underline sm:grid-cols-2">
+        <a href="/funeral-homes/semyung/">세명기독병원 장례식장 안치료와 운구 문의</a>
+        <a href="/funeral-homes/citizen/">포항시민장례식장 빈소 현황과 접객실 비용</a>
+        <a href="/funeral-homes/stmary/">성모병원 장례식장 빈소 사용료</a>
+        <a href="/cost/#facility-cost">포항의료원 장례식장 비용 계산</a>
+      </nav>
       <a className="mt-8 block underline" href="/cost/">상조 가격과 장례식장 별도 비용 비교하기</a>
       <aside className="mt-8 border-l-2 border-[#bd9855] bg-white p-6">
         <h2 className="font-serif text-xl">빈소를 정하기 전이라면</h2>

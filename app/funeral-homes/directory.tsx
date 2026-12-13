@@ -26,7 +26,7 @@ export default function Directory({cremation=false}:{cremation?:boolean}) {
     if (url.href !== location.href) history.pushState(null, "", url);
     setArea(district);
   };
-  const normalize = (s:string) => s.replace(/\s|전문/g,"").toLowerCase();
+  const normalize = (s:string) => s.replace(/\s|전문/g,"").toLowerCase().replace("화장터","화장장").replace("e요양병원","e병원").replace("이요양병원","e병원");
   const words = query.trim().split(/\s+/).map(normalize);
   const results = (cremation?crematoria:halls).filter(h => {
     if (area !== "전체" && h.area !== area) return false;

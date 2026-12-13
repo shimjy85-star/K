@@ -30,6 +30,8 @@ for (const path of reachable) {
   const desc = html.match(/<meta name="description" content="([^"]+)"/)?.[1];
   assert(title && !titles.has(title),path+" title");
   assert(desc && !descriptions.has(desc),path+" description");
+  assert(desc.length <= 80,path+" description "+desc.length);
+  for (const tag of ["title","description"]) assert(html.includes('property="og:'+tag+'" content="'),path+" og:"+tag);
   titles.add(title);
   descriptions.add(desc);
   for (const [,link] of html.matchAll(/<a\b[^>]*\bhref="([/#][^"]*)"/g)) {

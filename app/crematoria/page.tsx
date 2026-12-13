@@ -1,8 +1,9 @@
 import Directory from "../funeral-homes/directory";
+import {CremationFees} from "../../components/cremation-fees";
 import {cremationSource} from "../../lib/crematoria";
 
-const title="포항 화장장 찾기 | 우현·구룡포 위치와 전화번호";
-const description="포항 북구 우현화장장과 남구 구룡포화장장의 주소, 전화번호, 지도 앱 길찾기와 발인 전 확인 사항을 안내합니다.";
+const title="포항 화장장 찾기 | 우현·구룡포 화장 비용과 예약";
+const description="포항시립화장장과 구룡포시립화장장의 관내·관외 요금, e하늘 예약 확인 방법, 전화번호와 길찾기를 안내합니다.";
 export const metadata={title:{absolute:title},description,openGraph:{title,description,locale:"ko_KR"},
   alternates:{canonical:new URL("/crematoria/",process.env.SITE_URL).href}};
 
@@ -20,6 +21,7 @@ export default function Crematoria(){
     </header>
     <div className="mx-auto max-w-6xl px-5 pb-16 md:px-10">
       <Directory cremation/>
+      <CremationFees/>
       <aside className="mt-8 border-l-2 border-[#bd9855] bg-white p-6">
         <h2 className="font-serif text-xl">발인 전 확인할 사항</h2>
         <p className="my-3 text-sm leading-7">시설에 예약 회차와 도착 마감 시각, 필요한 서류와 이용료를 문의하세요. 이 페이지에는 실시간 예약 잔여석이 표시되지 않습니다.</p>

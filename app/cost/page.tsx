@@ -2,10 +2,10 @@ import { plans } from "../../lib/plans";
 import { FacilityCost } from "../../components/facility-cost";
 import { GuideCall } from "../funeral-guide/phone";
 
-const title = "포항 장례 비용 비교와 장례식장 사용료 계산";
+const title = "포항 후불제 상조 가격 비교 | 장례 비용 계산";
 const description = "포항 후불제 상조 4종 가격 예시를 비교하고 포항의료원 일반실과 안치실 이용 시간을 입력해 시설 비용을 계산하세요.";
 export const metadata = {
-  title, description, openGraph: { title, description, locale: "ko_KR" },
+  title:{absolute:title}, description, openGraph: { title, description, locale: "ko_KR" },
   ...(process.env.SITE_URL && {alternates: {canonical: new URL("/cost/", process.env.SITE_URL).href}}),
 };
 
@@ -25,6 +25,9 @@ export default function Prices() {
       </article>)}
     </section>
     <FacilityCost />
+    <h2 className="font-serif text-xl">포항 3일장 비용은 어떻게 계산하나요?</h2>
+    <p className="my-3">실속 가족장에 조문객 50명 이하, 포항의료원 일반실과 안치실을 각각 40시간 쓰는 예시라면 상조 {plans[1].price}만 원과 시설 두 항목 72만 원을 더해 {plans[1].price+72}만 원입니다. 3일장이라도 실제 이용 시간에 따라 금액이 달라집니다.</p>
+    <p className="mb-7">식대와 입관실, 장지 등은 별도입니다. 화장을 계획한다면 <a className="underline" href="/crematoria/">우현·구룡포 화장료</a>도 확인하세요.</p>
     <h2 className="font-serif text-xl">조문객 100명이면 얼마가 더 들까요?</h2>
     <p className="my-3">실속 가족장 {plans[1].price}만 원에 도우미 2명을 추가하면 상조 비용은 {plans[1].price+30}만 원입니다. 식대는 장례식장에 최소 주문 수량과 추가 주문 단위를 물어보고 실제 식사 인원으로 계산하세요.</p>
     <a className="action" href="/?plan=family#estimate">조문객 수에 맞춰 견적 계산하기</a>

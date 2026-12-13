@@ -127,3 +127,16 @@ test("D1 장애는 내부 SQL·개인정보를 응답에 노출하지 않음", a
     assert.ok(!(await response.text()).includes("private database failure"));
   } finally { f.sqlite.close(); }
 });
+test("네이버 유입 페이지와 실제 클릭 페이지를 분리하고 타 채널을 제외함", async () => {
+  const f = fixture();
+  try {
+    for (const utm_source of ["naver", "google"]) {
+      await f.request("/api/conversions", "POST", {
+        event_type: "consult_request", utm_source,
+        page_path: "/", meta: { landing: "/cost/family/" },
+      });
+    }
+    const report = await parse(await f.request("/api/search-report?days=7", "GET", undefined, true));
+    assert.deepEqual(report.paths, [{landing:"/cost/family/", destination:"/", calls:1, estimates:0}]);
+  } finally { f.sqlite.close(); }
+});

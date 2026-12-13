@@ -41,15 +41,17 @@ export function SearchPerformance({token,days}: {token:string;days:number}) {
   const [name, setName] = useState("");
   const [error, setError] = useState("");
   const [filter, setFilter] = useState("");
+  const [paths, setPaths] = useState<{landing:string; destination:string; calls:number; estimates:number}[]>([]);
+  const labels = new Map([["/", "홈"], ["/cost/family/", "가족장"], ["/cost/no-room/", "무빈소"], ["/funeral-homes/", "장례식장"], ["/funeral-guide/", "장례 절차"]]);
   const [naver,setNaver] = useState<{term:string; calls:number; estimates:number}[]>([]);
   useEffect(() => {
     const controller = new AbortController();
-    setRows([]); setName(""); setError(""); setNaver([]);
+    setRows([]); setName(""); setError(""); setNaver([]); setPaths([]);
     fetch("/api/search-report?days="+days,{headers:{Authorization:"Bearer "+token},signal:controller.signal,cache:"no-store"}).then(async response => {
       if (!response.ok) throw new Error("검색 보고서를 불러오지 못했습니다.");
-      const report = await response.json() as {naver: typeof naver; google: {rows: QueryRow[]; period: string; message: string}};
+      const report = await response.json() as {paths: typeof paths; naver: typeof naver; google: {rows: QueryRow[]; period: string; message: string}};
       if(controller.signal.aborted) return;
-      setNaver(report.naver); setRows(report.google.rows); setName(report.google.period); setError(report.google.message);
+      setPaths(report.paths); setNaver(report.naver); setRows(report.google.rows); setName(report.google.period); setError(report.google.message);
     }).catch(e=>{if(!controller.signal.aborted)setError(e.message)});
     return ()=>controller.abort();
   },[days,token]);
@@ -58,7 +60,22 @@ export function SearchPerformance({token,days}: {token:string;days:number}) {
   const clicks = visible.reduce((sum,row) => sum + row.clicks, 0);
   const rate = (c: number, n: number) => n ? (100*c/n).toFixed(1) + "%" : "—";
   return <section className="my-8 border border-slate-200 bg-white p-6">
-    <h2 className="font-serif text-xl">자연검색 노출과 클릭</h2>
+    <h3 className="mt-8 font-serif text-lg">네이버 검색 유입 후 행동</h3><p className="my-3 text-sm">선택 기간에 네이버 검색이나 네이버 UTM으로 확인된 유입의 전환입니다. 검색어가 전달된 경우에만 표시됩니다.</p>
+    {naver.length ? <table className="w-full text-left"><thead><tr><th>검색어</th><th>전화·상담 클릭</th><th>견적 완료</th></tr></thead><tbody>{naver.map(r=><tr key={r.term}><td>{r.term}</td><td>{r.calls}</td><td>{r.estimates}</td></tr>)}</tbody></table> : <p>기간 내 네이버 전환 기록이 없습니다.</p>}
+    <a className="underline" href="https://searchadvisor.naver.com/console/wmt/board" target="_blank" rel="noreferrer">네이버 서치어드바이저에서 자연검색 노출·클릭 확인</a>
+
+    {paths.length > 0 && <div className="my-6 overflow-auto">
+      <h3 className="mb-3 font-serif text-lg">네이버 첫 방문 페이지별 전환</h3>
+      <table className="w-full min-w-[440px] text-left text-sm">
+        <thead><tr><th>처음 본 페이지</th><th>버튼을 누른 페이지</th><th>전화·상담 클릭</th><th>견적 완료</th></tr></thead>
+        <tbody>{paths.map(row => <tr key={JSON.stringify([row.landing,row.destination])} className="border-t">
+          <td className="py-3">{labels.get(row.landing) ?? row.landing}</td>
+          <td>{labels.get(row.destination) ?? row.destination}</td>
+          <td>{row.calls}</td><td>{row.estimates}</td>
+        </tr>)}</tbody>
+      </table>
+    </div>}
+    <details className="mt-6 border-t pt-5"><summary>Google 검색 보고서 및 CSV</summary>
     <p className="my-3 text-sm text-slate-600">Google Search Console의 검색어별 노출·클릭을 자동 조회합니다. CSV로도 확인할 수 있습니다.</p>
     <label className="block text-sm">검색어 보고서 <input type="file" accept=".csv,text/csv" onChange={async e => {
       const file = e.target.files?.[0]; if (!file) return;
@@ -72,8 +89,6 @@ export function SearchPerformance({token,days}: {token:string;days:number}) {
       <p className="my-4">표시된 검색어의 노출 {impressions.toLocaleString()}회 · 클릭 {clicks.toLocaleString()}회 · 클릭률 {rate(clicks,impressions)}</p>
       <div className="max-h-96 overflow-auto"><table className="w-full text-left text-sm"><thead><tr>{["검색어","노출","클릭","클릭률"].map(h=><th key={h} className="p-2">{h}</th>)}</tr></thead><tbody>{visible.map((r,i)=><tr key={i} className="border-t"><td className="p-2">{r.query}</td><td>{r.impressions}</td><td>{r.clicks}</td><td>{rate(r.clicks,r.impressions)}</td></tr>)}</tbody></table></div>
     </>}
-    <h3 className="mt-8 font-serif text-lg">네이버 검색 유입 후 행동</h3><p className="my-3 text-sm">선택 기간에 네이버 검색이나 네이버 UTM으로 확인된 유입의 전환입니다. 검색어가 전달된 경우에만 표시됩니다.</p>
-    {naver.length ? <table className="w-full text-left"><thead><tr><th>검색어</th><th>전화·상담 클릭</th><th>견적 완료</th></tr></thead><tbody>{naver.map(r=><tr key={r.term}><td>{r.term}</td><td>{r.calls}</td><td>{r.estimates}</td></tr>)}</tbody></table> : <p>기간 내 네이버 전환 기록이 없습니다.</p>}
-    <a className="underline" href="https://searchadvisor.naver.com/console/wmt/board" target="_blank" rel="noreferrer">네이버 서치어드바이저에서 자연검색 노출·클릭 확인</a>
+    </details>
   </section>;
 }

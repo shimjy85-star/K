@@ -34,12 +34,24 @@ async function googleReport(env: Env, days: number) {
 }
 
 export async function searchReport(env:Env, days:number) {
-  const [google, naver] = await Promise.all([googleReport(env,days), env.DB.prepare(`
+  const [google, naver, paths] = await Promise.all([googleReport(env,days), env.DB.prepare(`
     SELECT COALESCE(NULLIF(utm_term,''),'검색어 미제공') AS term,
       SUM(event_type IN ('phone_click','consult_request')) AS calls,
       SUM(event_type = 'estimate_complete') AS estimates
     FROM conversions WHERE created_at BETWEEN datetime('now','+9 hours',?) AND datetime('now','+9 hours')
       AND (lower(utm_source)='naver' OR lower(utm_source) GLOB 'naver_*')
-    GROUP BY 1 ORDER BY calls DESC, estimates DESC, term`).bind("-"+days+" days").all()]);
-  return {google,naver:naver.results};
+    GROUP BY 1 ORDER BY calls DESC, estimates DESC, term`).bind("-"+days+" days").all(),
+    env.DB.prepare(`
+      SELECT CASE WHEN json_valid(meta_json) THEN
+        COALESCE(CAST(json_extract(meta_json, '$.landing') AS TEXT), '미기록') ELSE '미기록' END AS landing,
+        COALESCE(page_path, '미기록') AS destination,
+        SUM(event_type IN ('phone_click','consult_request')) AS calls,
+        SUM(event_type='estimate_complete') AS estimates
+      FROM conversions
+      WHERE created_at BETWEEN datetime('now','+9 hours',?) AND datetime('now','+9 hours')
+        AND (lower(utm_source)='naver' OR lower(utm_source) GLOB 'naver_*')
+      GROUP BY 1, 2 ORDER BY calls DESC, estimates DESC`)
+      .bind("-"+days+" days").all()
+  ]);
+  return {google,naver:naver.results, paths:paths.results};
 }

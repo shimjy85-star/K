@@ -8,21 +8,10 @@ import { ArrowDown, ArrowRight, ArrowUpRight, Check, ChevronDown, Flower2, MapPi
 
 // 실제 운영 정보로 교체한 후 공개하세요. 번호가 없으면 연결되지 않도록 처리합니다.
 const BRAND = { name: process.env.NEXT_PUBLIC_BRAND_NAME || "포항예원상조", phone: process.env.NEXT_PUBLIC_PHONE || "010-8258-5533", phoneLabel: process.env.NEXT_PUBLIC_PHONE || "010-8258-5533", director: "성명 등록 예정" };
-const plans = [
-  { name: "무빈소 가족장", price: 180, caption: "빈소 없이, 가까운 가족과", staff: "장례지도사 1명", vehicle: "운구 차량 1대", items: ["오동나무 관", "대마 수의", "입관 및 화장 절차 안내"] },
-  { name: "실속 가족장", price: 260, caption: "가족 중심의 간결한 배웅", staff: "장례지도사 1명 · 의전 도우미 2명", vehicle: "리무진 또는 버스 1대", items: ["오동나무 관", "대마 수의", "입관 및 발인 의전"] },
-  { name: "표준 일반장", price: 360, caption: "조문부터 발인까지 빈틈없이", staff: "장례지도사 2명 · 의전 도우미 4명", vehicle: "리무진 · 버스 각 1대", items: ["오동나무 관", "대마 수의", "입관 및 발인 의전"] },
-  { name: "프리미엄 의전", price: 480, caption: "더 세심한 인력과 의전 구성", staff: "장례지도사 2명 · 의전 도우미 6명", vehicle: "리무진 · 버스 각 1대", items: ["오동나무 관", "대마 수의", "전담 팀장 현장 의전"] },
-];
+import { plans } from "./lib/plans";
+import { halls } from "./lib/halls";
 const guests = [{ name: "50명 이하", price: 0, detail: "기본 인력" }, { name: "100명 내외", price: 30, detail: "도우미 2명 추가" }, { name: "200명 이상", price: 60, detail: "도우미 4명 추가" }];
-const halls = [
-  { name: "포항세명기독병원 장례식장", area: "남구 · 대도동", tip: "병원 내 장례식장 이용 시 고인 이송 경로와 빈소 입실 가능 시간을 먼저 확인하세요." },
-  { name: "포항성모병원 장례식장", area: "남구 · 대잠동", tip: "조문객 예상 인원에 맞는 빈소와 주차 등록 방법을 시설에 확인해 안내합니다." },
-  { name: "좋은선린병원 장례식장", area: "북구 · 대신동", tip: "북구 방문 조문객의 이동을 고려해 빈소 위치와 야간 출입 동선을 확인하세요." },
-  { name: "경상북도포항의료원 장례식장", area: "북구 · 용흥동", tip: "빈소 사용료와 안치료, 입관실 사용료가 각각 어떻게 청구되는지 확인하세요." },
-  { name: "에스포항병원 장례식장", area: "남구 · 이동", tip: "이용 가능한 빈소와 접객 공간, 음식 주문 기준을 접수 전 확인하세요." },
-  { name: "포항국화원 장례식장", area: "북구 · 흥해읍", tip: "흥해 지역 이동 시간과 발인 당일 화장시설까지의 운구 동선을 함께 확인하세요." },
-];
+
 const money = (value: number) => `${value.toLocaleString("ko-KR")}만 원`;
 
 function Reveal({ children, className = "" }: { children: ReactNode; className?: string }) {
@@ -41,7 +30,9 @@ export default function Page() {
   const [recording, setRecording] = useState(false);
   const [completed, setCompleted] = useState("");
   const calling = useRef(false);
-  useEffect(() => { captureAttribution(); }, []);
+  useEffect(() => { captureAttribution();
+    const selected = new URLSearchParams(location.search).get("plan");
+    if (selected === "no-room") setPlan(0); }, []);
   const chosen = plans[plan];
   const total = chosen.price + guests[guest].price;
   const selectionKey = `${plan}:${guest}:${burial}`;
@@ -120,6 +111,7 @@ export default function Page() {
 
     <section id="estimate" className="mx-auto max-w-[1280px] px-6 py-24 lg:px-12 lg:py-32">
       <Reveal><p className="eyebrow text-[10px] font-semibold tracking-[.25em] text-[#9b783d]">01 / TRANSPARENT PRICING</p><div className="mt-5 flex flex-wrap items-end justify-between gap-6"><div><h2 className="font-serif text-3xl leading-relaxed tracking-tight lg:text-[38px]">투명한 장례 비용,<br className="sm:hidden" /> 직접 확인하세요</h2><p className="mt-5 max-w-2xl text-sm leading-7 text-[#64748B]">전화 상담 전, 원하시는 장례 형태를 선택해 보세요.<br />예상 서비스 비용과 포함 내역을 바로 확인하실 수 있습니다.</p></div><span className="border-b border-[#C5A059] pb-2 text-xs text-[#9b783d]">사전 가입 없이 · 장례 종료 후 정산</span></div></Reveal>
+      <nav className="mt-6 flex flex-wrap gap-6 underline underline-offset-4"><a href="/cost/family/">가족장 비용과 조문객별 견적</a><a href="/cost/no-room/">무빈소 장례 절차와 비용</a></nav>
       <div className="mt-12 grid items-start gap-10 lg:grid-cols-[1.35fr_1fr] lg:gap-16">
         <Reveal className="space-y-10">
           <fieldset><legend className="mb-5 text-sm font-semibold"><span className="mr-3 text-[#a68142]">01</span>장례 형태를 선택해 주세요</legend><div className="grid grid-cols-1 gap-3 sm:grid-cols-2">{plans.map((item, i) => <button key={item.name} type="button" aria-pressed={plan === i} onClick={() => setPlan(i)} className={`relative border p-5 text-left transition-colors ${plan === i ? "border-[#0F172A] bg-[#0F172A] text-white" : "border-[#E2E8F0] bg-white hover:border-[#C5A059]"}`}><span className="flex items-center justify-between text-sm font-semibold">{item.name}{plan === i && <Check size={16} strokeWidth={1.25} className="text-[#C5A059]" />}</span><span className={`mt-2 block text-[11px] ${plan === i ? "text-slate-400" : "text-[#64748B]"}`}>{item.caption}</span><span className="mt-5 block text-xl tracking-tight">{money(item.price)}</span></button>)}</div></fieldset>
@@ -137,7 +129,7 @@ export default function Page() {
     </section>
 
     <section id="network" className="bg-white px-6 py-24 lg:px-12 lg:py-32"><div className="mx-auto max-w-[1184px]"><Reveal><div className="flex items-center gap-3 text-[10px] font-semibold tracking-[.25em] text-[#9b783d]"><span>02 / LOCAL KNOWLEDGE</span><span className="h-px w-12 bg-[#C5A059]" /></div><h2 className="font-serif mt-5 text-3xl leading-relaxed tracking-tight lg:text-[38px]">포항 장례식장 위치와 시설 비용 확인</h2><p className="mt-5 text-sm leading-7 text-[#64748B]">포항 지역 주요 장례식장의 위치와 이용 전 확인할 사항을 안내합니다.<br />시설별 빈소 현황·이용 요금은 해당 장례식장에 확인이 필요합니다.</p></Reveal>
-      <Reveal className="mt-12 grid items-start gap-4 md:grid-cols-2 lg:grid-cols-3">{halls.map((item, i) => <article key={item.name} className={`border transition-colors ${hall === i ? "border-[#C5A059] bg-[#F8F7F4]" : "border-[#E2E8F0]"}`}><button type="button" aria-expanded={hall === i} aria-controls={`hall-${i}`} onClick={() => setHall(hall === i ? null : i)} className="w-full p-6 text-left"><span className="flex items-center justify-between"><span className="flex items-center gap-2 text-[11px] text-[#64748B]"><MapPin size={14} strokeWidth={1.25} />{item.area}</span><span className="text-[10px] text-slate-400">0{i + 1}</span></span><span className="mt-7 block text-base font-medium tracking-tight">{item.name}</span><span className="mt-6 flex items-center justify-between border-t border-[#E2E8F0] pt-4 text-[11px] text-[#64748B]">이용 전 확인 사항<ChevronDown size={15} strokeWidth={1.25} className={`transition-transform ${hall === i ? "rotate-180" : ""}`} /></span></button>{hall === i && <div id={`hall-${i}`} className="px-6 pb-6"><p className="text-xs leading-6 text-[#64748B]">{item.tip}</p><a href={`https://map.naver.com/p/search/${encodeURIComponent(item.name)}`} target="_blank" rel="noopener noreferrer" className="mt-4 inline-flex items-center gap-2 text-xs text-[#9b783d]">지도에서 위치 확인<ArrowUpRight size={13} strokeWidth={1.25} /></a></div>}</article>)}</Reveal><p className="mt-5 text-[10px] leading-5 text-[#64748B]">지역 안내용 목록입니다. 공식 제휴·빈소 확보를 의미하지 않으며, 시설명·소재지·운영 여부는 공개 전 확인이 필요합니다.</p>
+      <Reveal className="mt-12 grid items-start gap-4 md:grid-cols-2 lg:grid-cols-3">{halls.slice(0,6).map((item, i) => <article key={item.name} className={`border transition-colors ${hall === i ? "border-[#C5A059] bg-[#F8F7F4]" : "border-[#E2E8F0]"}`}><button type="button" aria-expanded={hall === i} aria-controls={`hall-${i}`} onClick={() => setHall(hall === i ? null : i)} className="w-full p-6 text-left"><span className="flex items-center justify-between"><span className="flex items-center gap-2 text-[11px] text-[#64748B]"><MapPin size={14} strokeWidth={1.25} />{item.area}</span><span className="text-[10px] text-slate-400">0{i + 1}</span></span><span className="mt-7 block text-base font-medium tracking-tight">{item.name}</span><span className="mt-6 flex items-center justify-between border-t border-[#E2E8F0] pt-4 text-[11px] text-[#64748B]">이용 전 확인 사항<ChevronDown size={15} strokeWidth={1.25} className={`transition-transform ${hall === i ? "rotate-180" : ""}`} /></span></button>{hall === i && <div id={`hall-${i}`} className="px-6 pb-6"><p className="text-xs leading-6 text-[#64748B]">{item.address} · 빈소 현황과 이용료는 시설에 문의하세요.</p><a href={`https://map.naver.com/p/search/${encodeURIComponent(item.name)}`} target="_blank" rel="noopener noreferrer" className="mt-4 inline-flex items-center gap-2 text-xs text-[#9b783d]">지도에서 위치 확인<ArrowUpRight size={13} strokeWidth={1.25} /></a></div>}</article>)}</Reveal><p className="mt-5 text-[10px] leading-5 text-[#64748B]">지역 안내용 목록입니다. 공식 제휴·빈소 확보를 의미하지 않으며, 방문 전 시설에 운영 여부를 확인해 주세요.</p><a className="action mt-5" href="/funeral-homes/">포항 장례식장 11곳 주소와 대표전화</a>
     </div></section>
 
     <section id="philosophy" className="mx-auto max-w-[1280px] px-6 py-24 lg:px-12 lg:py-32"><Reveal className="grid gap-12 lg:grid-cols-[.85fr_1.15fr] lg:gap-20"><div className="relative flex min-h-[430px] flex-col justify-between bg-[#e9e7e1] p-8"><div className="flex items-center justify-between text-[9px] tracking-[.2em] text-[#64748B]"><span>THE PEOPLE BEHIND YEWON</span><span>PORTRAIT / 01</span></div><div className="flex flex-1 flex-col items-center justify-center py-12 text-[#9c9b95]"><ShieldCheck size={70} strokeWidth={0.65} /><p className="font-serif mt-6 text-sm">현장을 지키는 사람의 얼굴</p><p className="mt-3 text-[10px]">실제 대표 장례지도사 사진 등록 영역</p></div><div className="border-t border-black/10 pt-5"><p className="text-xs text-[#64748B]">대표 장례지도사</p><p className="font-serif mt-2 text-xl">{BRAND.director}</p></div></div><div className="flex flex-col justify-center"><p className="text-[10px] font-semibold tracking-[.25em] text-[#9b783d]">03 / OUR PRINCIPLES</p><h2 className="font-serif mt-5 text-3xl leading-[1.65] tracking-tight lg:text-[36px]">영업사원이 아닌,<br />현장을 지키는 장례지도사가<br />직접 상담합니다.</h2><p className="mt-6 text-sm leading-8 text-[#64748B]">임종 직후 무엇을 먼저 해야 할지, 어떤 비용을 확인해야 할지.<br className="hidden sm:block" />전화 한 통부터 발인 이후 행정 절차까지, 담당자가 안내합니다.</p><div className="mt-7 flex flex-wrap gap-2"><span className="border border-[#d9d5cb] px-3 py-2 text-[10px] text-[#64748B]">보건복지부 장례지도사 국가자격 · 확인 후 등록</span><span className="border border-[#d9d5cb] px-3 py-2 text-[10px] text-[#64748B]">현장 경력 · 확인 후 등록</span></div><div className="mt-10 border-y border-[#d9d5cb] py-7"><p className="text-[9px] tracking-[.25em] text-[#9b783d]">A PROMISE TO YOUR FAMILY</p><blockquote className="font-serif mt-4 text-lg leading-9">“노잣돈이나 부당한 추가 요금을<br />절대 요구하지 않겠습니다.”</blockquote><p className="mt-4 text-[11px] leading-6 text-[#64748B]">선택하신 서비스와 비용을 서면으로 먼저 안내하고,<br />추가 선택 사항은 유가족의 동의 후 진행한다는 운영 원칙입니다.</p></div></div></Reveal></section>

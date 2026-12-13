@@ -25,6 +25,14 @@ export default function Page() {
   const [guest, setGuest] = useState(0);
   const [burial, setBurial] = useState(0);
   const [hall, setHall] = useState<number | null>(null);
+  const [heroVisible, setHeroVisible] = useState(true);
+  useEffect(() => {
+    const hero = document.querySelector(".memorial");
+    if (!hero) return;
+    const observer = new IntersectionObserver(([entry]) => setHeroVisible(entry.intersectionRatio >= 0.55), {threshold: 0.55});
+    observer.observe(hero);
+    return () => observer.disconnect();
+  }, []);
   const [menu, setMenu] = useState(false);
   const [notice, setNotice] = useState(false);
   const [estimateStatus, setEstimateStatus] = useState<{ key: string; message: string } | null>(null);
@@ -38,7 +46,7 @@ export default function Page() {
   const total = chosen.price + guests[guest].price;
   const selectionKey = `${plan}:${guest}:${burial}`;
   const estimateMeta = { plan: chosen.name, guest: guests[guest].name, burial: burial === 0 ? "화장" : "매장", base_amount_krw: chosen.price * 10000, extra_amount_krw: guests[guest].price * 10000, total_amount_krw: total * 10000 };
-  const navigation = [["계약 전 확인", "philosophy"], ["상조 가격 안내", "/cost/"], ["포항 장례식장 찾기", "/funeral-homes/"], ["포항 화장장 찾기", "/crematoria/"], ["1분 예상견적", "estimate"], ["장례 준비", "/funeral-guide/"]];
+  const navigation = [["계약 전 확인", "philosophy"], ["빈소 현황", "/funeral-homes/board/"], ["상조 가격 안내", "/cost/"], ["장례식장 찾기", "/funeral-homes/"], ["화장장 찾기", "/crematoria/"], ["1분 예상견적", "estimate"], ["장례 준비", "/funeral-guide/"]];
   const call = async (event: EventType = "phone_click") => {
     if (!BRAND.phone) { setNotice(true); return; }
     if (calling.current) return;
@@ -71,8 +79,17 @@ export default function Page() {
       .site button { cursor: pointer; }
       .site :focus-visible { outline: 2px solid #C5A059; outline-offset: 5px; }
       .site ::selection { background: #C5A059; color: #0F172A; }
-      .memorial {min-height:clamp(535px,calc(100svh - 180px),850px);padding:64px 0}
+      .memorial {min-height:max(480px,calc(100svh - 169px));padding:64px 0}
       .memorial:before {content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#080e16ad,transparent 75%)}
+      @media(min-width:768px){
+        .memorial img{filter:grayscale(.86) brightness(.77)}
+        .memorial>div{padding-inline:8%}
+        .memorial>div>p:first-child{font:500 clamp(17px,1.65vw,28px) "Noto Serif KR",serif;color:white;letter-spacing:-.04em}
+        .memorial>div>p:first-child span{display:none}
+        .memorial h1{color:#efd19b}
+        .memorial div.mt-8{display:none}
+        html{scroll-padding-bottom:100px}
+      }
       @media(min-width:768px) and (max-width:1050px){.memorial img{object-position:37%}}
       @media(max-width:767px){
         .memorial {padding:clamp(110px,21svh,190px) 0 24px;min-height:0}
@@ -85,7 +102,7 @@ export default function Page() {
         .price-panel p{font-size:12px;margin-bottom:10px}
         .price-panel a{padding:10px 14px}
         .price-panel strong{margin-top:3px}
-        .memorial+nav{order:2}
+        
       }
       @media(prefers-reduced-motion:no-preference){
         @keyframes settle{from{transform:scale(1.07)}to{transform:scale(1)}}
@@ -126,18 +143,6 @@ export default function Page() {
         </div>
       </div>
     </section>
-    <nav aria-label="장례 준비 안내" className="bg-[#131c26] text-white">
-      <div className="mx-auto grid max-w-[1440px] grid-cols-2 py-3 md:grid-cols-4 lg:px-8">
-        {[
-          {Icon:BookOpen,label:"장례 절차 안내",href:"/funeral-guide/"},
-          {Icon:ScrollText,label:"빈소 현황 · 부고",href:"/funeral-homes/board/"},
-          {Icon:MapPin,label:"장례식장 찾기",href:"/funeral-homes/"},
-          {Icon:Flame,label:"화장장 찾기",href:"/crematoria/"}
-        ].map(({Icon,label,href})=><a key={href} href={href} className="group flex items-center justify-center gap-3 border-white/10 py-4 text-sm transition hover:bg-white/5 even:border-l md:py-6 md:text-base md:[&+a]:border-l">
-          <Icon className="text-[#e2c18b]" size={24} strokeWidth={1.25}/>{label}<ArrowUpRight className="ml-4 hidden text-white/50 transition group-hover:-translate-y-1 lg:block" size={17} strokeWidth={1.25}/>
-        </a>)}
-      </div>
-    </nav>
     <section aria-label="상조 기본 가격 예시" className="price-panel w-full mx-auto max-w-[1280px] px-6 pt-16 lg:px-12">
       <p className="mb-4 text-sm">상조 기본 가격 예시 <span className="text-xs text-slate-600">· 시설료, 식대, 화장료, 장지 비용 별도</span></p>
       <div className="grid grid-cols-2 gap-px bg-stone-200 md:grid-cols-4">{plans.map((item,i)=>
@@ -167,6 +172,18 @@ export default function Page() {
       </div>
     </section>
 
+    <nav aria-label="장례 준비 안내" className="bg-[#131c26] text-white">
+      <div className="mx-auto grid max-w-[1440px] grid-cols-2 py-3 md:grid-cols-4 lg:px-8">
+        {[
+          {Icon:BookOpen,label:"장례 절차 안내",href:"/funeral-guide/"},
+          {Icon:ScrollText,label:"빈소 현황 · 부고",href:"/funeral-homes/board/"},
+          {Icon:MapPin,label:"장례식장 찾기",href:"/funeral-homes/"},
+          {Icon:Flame,label:"화장장 찾기",href:"/crematoria/"}
+        ].map(({Icon,label,href})=><a key={href} href={href} className="group flex items-center justify-center gap-3 border-white/10 py-4 text-sm transition hover:bg-white/5 even:border-l md:py-6 md:text-base md:[&+a]:border-l">
+          <Icon className="text-[#e2c18b]" size={24} strokeWidth={1.25}/>{label}<ArrowUpRight className="ml-4 hidden text-white/50 transition group-hover:-translate-y-1 lg:block" size={17} strokeWidth={1.25}/>
+        </a>)}
+      </div>
+    </nav>
     <section id="network" className="bg-white px-6 py-24 lg:px-12 lg:py-32"><div className="mx-auto max-w-[1184px]"><Reveal><div className="flex items-center gap-3 text-[10px] font-semibold tracking-[.25em] text-[#9b783d]"><span>02 / LOCAL KNOWLEDGE</span><span className="h-px w-12 bg-[#C5A059]" /></div><h2 className="font-serif mt-5 text-3xl leading-relaxed tracking-tight lg:text-[38px]">포항 장례식장 위치와 시설 비용 확인</h2><p className="mt-5 text-sm leading-7 text-[#64748B]">포항 지역 주요 장례식장의 위치와 이용 전 확인할 사항을 안내합니다.<br />시설별 빈소 현황·이용 요금은 해당 장례식장에 확인이 필요합니다.</p></Reveal>
       <Reveal className="mt-12 grid items-start gap-4 md:grid-cols-2 lg:grid-cols-3">{halls.filter((h,i)=>i<6 || h.slug==="city").map((item, i) => <article key={item.name} className={`border transition-colors ${hall === i ? "border-[#C5A059] bg-[#F8F7F4]" : "border-[#E2E8F0]"}`}><button type="button" aria-expanded={hall === i} aria-controls={`hall-${i}`} onClick={() => setHall(hall === i ? null : i)} className="w-full p-6 text-left"><span className="flex items-center justify-between"><span className="flex items-center gap-2 text-[11px] text-[#64748B]"><MapPin size={14} strokeWidth={1.25} />{item.area}</span><span className="text-[10px] text-slate-400">0{i + 1}</span></span><span className="mt-7 block text-base font-medium tracking-tight">{item.name}</span><span className="mt-6 flex items-center justify-between border-t border-[#E2E8F0] pt-4 text-[11px] text-[#64748B]">이용 전 확인 사항<ChevronDown size={15} strokeWidth={1.25} className={`transition-transform ${hall === i ? "rotate-180" : ""}`} /></span></button><div className="px-5 pb-4"><Directions hall={item}/></div>{hall === i && <div id={`hall-${i}`} className="px-6 pb-6"><p className="text-xs leading-6 text-[#64748B]">{item.address} · 빈소 현황과 이용료는 시설에 문의하세요.</p><a className="mt-3 block text-sm underline" href={"/funeral-homes/"+item.slug+"/"}>상세 안내 및 전화 연결</a><a href={venueMap(item)} target="_blank" rel="noopener noreferrer" className="mt-4 inline-flex items-center gap-2 text-xs text-[#9b783d]">지도에서 위치 확인<ArrowUpRight size={13} strokeWidth={1.25} /></a></div>}</article>)}</Reveal><p className="mt-5 text-[10px] leading-5 text-[#64748B]">지역 안내용 목록입니다. 공식 제휴·빈소 확보를 의미하지 않으며, 방문 전 시설에 운영 여부를 확인해 주세요.</p><a className="action mt-5" href="/funeral-homes/">포항 장례식장 11곳 주소와 대표전화</a>
     </div></section>
@@ -177,8 +194,24 @@ export default function Page() {
 
     <section id="contact" className="bg-[#17212d] text-white px-6 py-20"><Reveal className="mx-auto flex max-w-[1184px] flex-col justify-between gap-8 md:flex-row md:items-center"><div><p className="font-serif text-2xl leading-relaxed">상담만 받으셔도 괜찮습니다.</p><p className="mt-3 text-sm text-[#d2dae3]">지금 필요한 절차부터 차분하게 안내해 드립니다.</p></div><a {...phoneLink} className="flex items-center gap-4 text-[#e2c18b] text-2xl md:text-4xl font-medium tracking-tight"><Phone size={24} strokeWidth={1.25} className="text-[#e2c18b]" />{BRAND.phoneLabel}<ArrowUpRight size={20} strokeWidth={1.25} /></a></Reveal></section>
 
-    <footer className="bg-[#0c121a] px-6 pb-36 pt-16 text-slate-300 md:pb-12"><div className="mx-auto max-w-[1184px]"><p className="font-serif text-lg text-white">{BRAND.name} · 경상북도 포항시</p><nav className="my-6 flex flex-wrap gap-5 text-sm">{navigation.map(([label,id])=><a key={id} href={id.startsWith("/")?id:"#"+id}>{label}</a>)}</nav><p className="text-sm">이 사이트는 장례 비용 비교를 위한 안내 페이지입니다. 실제 계약 전 제공 업체와 요금 및 서비스 범위를 확인하세요.</p><details className="mt-6 text-sm"><summary>개인정보 처리 안내</summary><p className="mt-3">견적은 기기에서 계산됩니다. 전화 버튼은 기기의 전화 앱을 열며, 이 페이지는 통화 내용이나 전화번호를 수집하지 않습니다. 문의 {BRAND.phoneLabel}</p></details></div></footer>
+    <footer className="bg-[#0c121a] px-6 pb-36 pt-16 text-slate-300 md:pb-36"><div className="mx-auto max-w-[1184px]"><p className="font-serif text-lg text-white">{BRAND.name} · 경상북도 포항시</p><nav className="my-6 flex flex-wrap gap-5 text-sm">{navigation.map(([label,id])=><a key={id} href={id.startsWith("/")?id:"#"+id}>{label}</a>)}</nav><p className="text-sm">이 사이트는 장례 비용 비교를 위한 안내 페이지입니다. 실제 계약 전 제공 업체와 요금 및 서비스 범위를 확인하세요.</p><details className="mt-6 text-sm"><summary>개인정보 처리 안내</summary><p className="mt-3">견적은 기기에서 계산됩니다. 전화 버튼은 기기의 전화 앱을 열며, 이 페이지는 통화 내용이나 전화번호를 수집하지 않습니다. 문의 {BRAND.phoneLabel}</p></details></div></footer>
 
+    {heroVisible && <a {...phoneLink} className="fixed right-5 top-1/2 z-30 hidden -translate-y-1/2 flex-col items-center gap-2 rounded-xl bg-[#ffa544] px-4 py-5 text-[#241c15] shadow-lg xl:flex">
+      <Phone size={26} strokeWidth={1.25}/> <strong>전화 상담</strong><span className="text-sm font-semibold">{BRAND.phoneLabel}</span>
+    </a>}
+    <aside aria-label="빠른 상담" className="fixed inset-x-0 bottom-0 z-50 hidden bg-[#101010] text-white md:block">
+      <div className="mx-auto flex h-[88px] max-w-[1160px] items-center justify-center gap-4 px-6 lg:gap-7">
+        <span className="shrink-0 font-serif text-xl text-[#e9c387] lg:text-2xl">상담하기</span>
+        <select aria-label="상담 장례 형태" className="min-w-0 flex-1 bg-white px-3 py-3 text-sm text-slate-900" value={plan} onChange={e=>setPlan(Number(e.target.value))}>
+          {plans.map((item,i)=><option key={item.name} value={i}>{item.name} · {money(item.price)} 예시</option>)}
+        </select>
+        <select aria-label="상담 조문객 수" className="min-w-0 flex-1 bg-white px-3 py-3 text-sm text-slate-900" value={guest} onChange={e=>setGuest(Number(e.target.value))}>
+          {guests.map((item,i)=><option key={item.name} value={i}>조문객 {item.name}</option>)}
+        </select>
+        <a href="#estimate" className="shrink-0 border border-white/50 px-4 py-3 text-sm">견적 보기</a>
+        <a {...phoneLink} className="shrink-0 bg-[#e9c387] px-4 py-3 text-sm font-bold text-black">전화 {BRAND.phoneLabel}</a>
+      </div>
+    </aside>
     <div className="fixed inset-x-0 bottom-0 z-50 border-t border-[#d9d5cb] md:hidden"><p className="bg-[#F8F7F4] px-3 py-2 text-center text-[10px] text-[#64748B]">상담만 받으셔도 괜찮습니다. 절차부터 안내해 드립니다.</p><div className="grid grid-cols-[.8fr_1.2fr] bg-[#0F172A] pb-[env(safe-area-inset-bottom)]"><a href="#estimate" className="flex items-center justify-center py-5 text-xs text-white">견적 계산기</a><a {...phoneLink} className="flex items-center justify-center gap-2 bg-[#e2c18b] py-5 text-[13px] font-semibold text-[#0F172A]"><Phone size={16} strokeWidth={1.25} />전화 {BRAND.phoneLabel}</a></div></div>
     {notice && <div role="status" className="fixed inset-x-4 top-32 z-[60] mx-auto flex max-w-md items-start gap-4 border border-[#C5A059] bg-[#F8F7F4] p-5 shadow-lg"><div><p className="text-sm font-semibold">실제 상담 번호를 등록해 주세요</p><p className="mt-2 text-xs leading-6 text-[#64748B]">현재는 브랜드 시안으로, 상담 전화번호가 아직 등록되지 않았습니다. 실제 운영 시 전화 상담을 이용하실 수 있습니다.</p></div><button type="button" aria-label="안내 닫기" onClick={() => setNotice(false)} className="shrink-0 p-1"><X size={17} strokeWidth={1.25} /></button></div>}
   </main>;

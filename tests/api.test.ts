@@ -40,12 +40,14 @@ test("blog: 인증, 초안 저장, 중복 및 동시 편집 보호", async ()=>{
   assert.equal((await request(path,"POST",post)).status,401);
   const save=(data:unknown)=>request(path,"POST",data,true);
   assert.equal((await save({...post,published_url:"https://example.org/"})).status,400);
+  assert.equal((await save({...post,destination:"//example.org/"})).status,400);
+  assert.equal((await save({...post,title:"시설료 안내",destination:"/cost/?utm_source=naver_blog&utm_medium=referral&utm_campaign=post_1#facility-cost"})).status,200);
   const saved=(await parse(await save(post))).post;
   assert.equal(saved.revision,1);
   assert.equal((await save(post)).status,409);
   assert.equal((await save({...saved,draft:"수정"})).status,200);
   assert.equal((await save(saved)).status,409);
-  assert.equal((await parse(await request(path,"GET",undefined,true))).posts[0].draft,"수정");
+  assert.equal((await parse(await request(path,"GET",undefined,true))).posts.find((p:{id:number})=>p.id===saved.id).draft,"수정");
 });
 
 test("conversions: 파라미터 바인딩, 기본값, KST, 빈 집계 및 기간 필터", async () => {

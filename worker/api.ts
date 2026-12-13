@@ -77,7 +77,7 @@ export async function handleApi(request: Request, env: Env): Promise<Response> {
         id:z.number().int().positive().optional(), revision:z.number().int().positive().optional(),
         title:z.string().trim().min(2).max(100), keyword:z.string().trim().min(2).max(60),
         planned:z.string().date(),
-        destination:z.enum(["/","/cost/","/cost/family/","/cost/no-room/","/funeral-guide/","/funeral-homes/"]),
+        destination:z.string().max(165).regex(/^\/(?:cost\/(?:family\/|no-room\/)?|funeral-guide\/|funeral-homes\/(?:stmary\/)?)?(?:\?utm_source=naver_blog&utm_medium=referral&utm_campaign=[a-z0-9_-]{1,50})?(?:#facility-cost)?$/),
         draft:z.string().max(4500),
         published_url:z.string().trim().regex(/^(?:https:\/\/(?:m\.)?blog\.naver\.com\/[\w.-]+\/\d+\/?)?$/,"네이버 블로그의 글 주소를 입력하세요.")
       }).parse(await body(request));

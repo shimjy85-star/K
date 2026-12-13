@@ -2,7 +2,7 @@
 import {useEffect,useState} from "react";
 import {api,adminHeaders} from "../lib/api-client";
 
-const destinations = {"/":"홈","/cost/":"시설료 계산","/cost/family/":"가족장","/cost/no-room/":"무빈소","/funeral-guide/":"준비 목록","/funeral-homes/":"장례식장"};
+const destinations = {"/":"홈","/cost/":"가격 비교","/cost/#facility-cost":"시설료 계산","/cost/family/":"가족장","/cost/no-room/":"무빈소","/funeral-guide/":"준비 목록","/funeral-homes/":"장례식장","/funeral-homes/stmary/":"포항성모병원"};
 const empty={title:"",keyword:"",planned:"",destination:"/cost/",draft:"",published_url:""};
 type Post=typeof empty & {id?:number;revision?:number};
 const state=(p:Post)=>p.published_url?"발행 기록":p.draft?"초안":"기획";
@@ -34,7 +34,10 @@ export function BlogPlanner({token}:{token:string}){
       set(post);say("관리자 원고에 저장했습니다. 네이버에는 발행되지 않습니다.");
     }catch(e){say(e instanceof Error?e.message:"저장 오류")}finally{wait(false)}
   }
-  const link=p.id?"https://pohang-yewon.pohang-yewon.workers.dev"+p.destination+"?utm_source=naver_blog&utm_medium=referral&utm_campaign=post_"+p.id:"";
+  const target=new URL(p.destination,"https://pohang-yewon.pohang-yewon.workers.dev");
+  const destination=target.pathname+target.hash;
+  if(!target.search) target.search="?utm_source=naver_blog&utm_medium=referral&utm_campaign=post_"+p.id;
+  const link=p.id?target.href:"";
   return <section className="my-8 border bg-white p-5 md:p-8">
     <div className="flex items-center justify-between gap-2"><h2 className="text-xl font-semibold">블로그 발행 계획 · {posts.length}건</h2>
       <button className="action" disabled={busy} onClick={()=>select(empty)}>새 글</button></div>
@@ -48,7 +51,16 @@ export function BlogPlanner({token}:{token:string}){
           <label>제목<input className="field" required maxLength={100} value={p.title} onChange={e=>change("title",e.target.value)}/></label>
           <div className="grid gap-3 sm:grid-cols-2"><label>목표 검색어<input className="field" required maxLength={60} value={p.keyword} onChange={e=>change("keyword",e.target.value)}/></label>
           <label>예정일<input className="field" required type="date" value={p.planned} onChange={e=>change("planned",e.target.value)}/></label></div>
-          <label>홈페이지 연결<select className="field" value={p.destination} onChange={e=>change("destination",e.target.value)}>{Object.entries(destinations).map(([url,label])=><option key={url} value={url}>{label}</option>)}</select></label>
+          <label>홈페이지 연결<select className="field" value={destination} onChange={e=>{
+            const next=new URL(e.target.value,target);
+            next.search=target.search;
+            change("destination",next.pathname+next.search+next.hash);
+          }}>{Object.entries(destinations).map(([url,label])=><option key={url} value={url}>{label}</option>)}</select></label>
+          <div className="flex flex-wrap gap-4 underline">
+            {original.published_url&&<a href={original.published_url} target="_blank" rel="noreferrer">발행 글 보기 ↗</a>}
+            {p.keyword&&<a href={"https://search.naver.com/search.naver?query="+encodeURIComponent(p.keyword)} target="_blank" rel="noreferrer">네이버 검색 확인 ↗</a>}
+            {link&&<a href={link} target="_blank" rel="noreferrer">연결 페이지 열기 ↗</a>}
+          </div>
           {link&&<input className="field" readOnly aria-label="글별 연결 주소" value={link} onFocus={e=>e.target.select()}/>}
           <label>원고 · {p.draft.length} / 4500<textarea rows={12} maxLength={4500} className="field leading-6" value={p.draft} onChange={e=>change("draft",e.target.value)}/></label>
           {p.draft.trim() && posts.some(r=>r.id!==p.id&&r.draft.replace(/\s/g,"")===p.draft.replace(/\s/g,""))&&<p>동일한 원고가 이미 있습니다.</p>}

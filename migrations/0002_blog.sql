@@ -1,0 +1,10 @@
+CREATE TABLE IF NOT EXISTS blog_posts (
+  id INTEGER PRIMARY KEY,
+  title TEXT NOT NULL UNIQUE,
+  keyword TEXT NOT NULL,
+  planned TEXT NOT NULL,
+  destination TEXT NOT NULL,
+  draft TEXT NOT NULL DEFAULT '',
+  published_url TEXT NOT NULL DEFAULT '',
+  revision INTEGER NOT NULL DEFAULT 1
+);

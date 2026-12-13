@@ -10,6 +10,7 @@ function fixture() {
   const sqlite = new DatabaseSync(":memory:");
   const migration = readFileSync("migrations/0001_initial.sql", "utf8");
   sqlite.exec(migration); sqlite.exec(migration);
+  sqlite.exec(readFileSync("migrations/0002_blog.sql", "utf8"));
   function prepare(sql: string, values: SQLInputValue[] = []) {
     const all = async () => ({ success: true, results: sqlite.prepare(sql).all(...values), meta: {} });
     return {
@@ -30,6 +31,22 @@ function fixture() {
   return { sqlite, env, request };
 }
 const parse = async (response: Response) => await response.json() as Record<string, any>;
+
+test("blog: 인증, 초안 저장, 중복 및 동시 편집 보호", async ()=>{
+  const {request}=fixture();
+  const path="/api/blog";
+  const post={title:"가격 비교",keyword:"가족장",planned:"2026-12-15",destination:"/cost/",draft:"초안",published_url:""};
+  assert.equal((await request(path)).status,401);
+  assert.equal((await request(path,"POST",post)).status,401);
+  const save=(data:unknown)=>request(path,"POST",data,true);
+  assert.equal((await save({...post,published_url:"https://example.org/"})).status,400);
+  const saved=(await parse(await save(post))).post;
+  assert.equal(saved.revision,1);
+  assert.equal((await save(post)).status,409);
+  assert.equal((await save({...saved,draft:"수정"})).status,200);
+  assert.equal((await save(saved)).status,409);
+  assert.equal((await parse(await request(path,"GET",undefined,true))).posts[0].draft,"수정");
+});
 
 test("conversions: 파라미터 바인딩, 기본값, KST, 빈 집계 및 기간 필터", async () => {
   const f = fixture();

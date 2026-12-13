@@ -66,6 +66,28 @@ export async function handleApi(request: Request, env: Env): Promise<Response> {
     // 브라우저의 교차 출처 기록 및 관리자 쓰기를 거부합니다.
     const origin = request.headers.get("origin");
     if (origin && origin !== url.origin) throw new HttpError(403, "ORIGIN_NOT_ALLOWED", "동일한 사이트에서 요청해 주세요.");
+    if (path === "/api/blog") {
+      await requireAdmin(request, env);
+      if (request.method === "GET") {
+        const rows = await env.DB.prepare("SELECT * FROM blog_posts ORDER BY planned, id").all();
+        return json({posts:rows.results});
+      }
+      if (request.method !== "POST") return methodNotAllowed("GET, POST");
+      const post = z.object({
+        id:z.number().int().positive().optional(), revision:z.number().int().positive().optional(),
+        title:z.string().trim().min(2).max(100), keyword:z.string().trim().min(2).max(60),
+        planned:z.string().date(),
+        destination:z.enum(["/","/cost/","/cost/family/","/cost/no-room/","/funeral-guide/","/funeral-homes/"]),
+        draft:z.string().max(4500),
+        published_url:z.string().trim().regex(/^(?:https:\/\/(?:m\.)?blog\.naver\.com\/[\w.-]+\/\d+\/?)?$/,"네이버 블로그의 글 주소를 입력하세요.")
+      }).parse(await body(request));
+      const values = [post.title,post.keyword,post.planned,post.destination,post.draft,post.published_url];
+      const row = post.id
+        ? await env.DB.prepare("UPDATE OR IGNORE blog_posts SET title=?,keyword=?,planned=?,destination=?,draft=?,published_url=?,revision=revision+1 WHERE id=? AND revision=? RETURNING *").bind(...values,post.id,post.revision??0).first()
+        : await env.DB.prepare("INSERT OR IGNORE INTO blog_posts(title,keyword,planned,destination,draft,published_url) VALUES(?,?,?,?,?,?) RETURNING *").bind(...values).first();
+      if (!row) throw new HttpError(409,"CONFLICT","같은 제목이 있거나 다른 기기에서 수정했습니다. 원고를 복사한 뒤 새로고침하세요.");
+      return json({post:row});
+    }
     if (path === "/api/search-report") {
       if (request.method !== "GET") return methodNotAllowed("GET");
       await requireAdmin(request, env);

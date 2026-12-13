@@ -9,6 +9,7 @@ import type { Env } from "../worker/api";
 
 const db = new DatabaseSync(":memory:");
 db.exec(readFileSync("migrations/0001_initial.sql", "utf8"));
+db.exec(readFileSync("migrations/0002_blog.sql", "utf8"));
 function prepare(sql: string, values: SQLInputValue[] = []) {
   return {
     bind: (...bound: SQLInputValue[]) => prepare(sql, bound),

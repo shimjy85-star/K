@@ -2,6 +2,7 @@
 
 import { useEffect, useState, type FormEvent } from "react";
 import { Demand } from "@/components/demand";
+import { BlogPlanner } from "@/components/blog-planner";
 import { SearchPerformance } from "@/components/search-performance";
 import { api, ApiError, adminHeaders } from "@/lib/api-client";
 import type { ConversionSummary, EventType } from "@/lib/contracts";
@@ -65,6 +66,7 @@ export default function Dashboard() {
     {token && <div className="mb-6 flex flex-wrap items-center justify-between gap-4"><label className="text-sm">집계 기간 <select aria-label="집계 기간" value={days} onChange={e => { setDays(Number(e.target.value)); setData(null); }} className="ml-3 border border-slate-300 bg-white p-2">{[1, 7, 30, 90].map(day => <option key={day} value={day}>최근 {day}일</option>)}</select></label><div className="flex items-center gap-4"><p aria-live="polite" className="text-xs text-slate-500">{loading ? "갱신 중…" : updated ? `마지막 갱신 ${updated} KST` : "인증 후 조회"}</p><button type="button" disabled={loading} onClick={() => setRefresh(value => value + 1)} className="border border-slate-300 px-3 py-2 text-xs disabled:opacity-50">새로고침</button></div></div>}
     {error && <p role="alert" className="mb-6 border border-amber-300 bg-amber-50 p-4 text-sm">{error}{data ? " 마지막 성공 데이터를 표시하고 있습니다." : ""}</p>}
     {data && <>
+      <BlogPlanner token={token} />
 
       <p className="mb-4 text-xs text-slate-500">{data.period.from} ~ {data.period.to} (KST)</p>
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">{[["전화 클릭", data.totals.phone_clicks], ["견적 완료", data.totals.estimate_completes], ["상담 연결 클릭", data.totals.consult_requests], ["전체 이벤트", data.totals.total_events]].map(([label, value]) => <article key={label} className="border-t-2 border-[#bd9855] bg-white p-5 shadow-sm"><h2 className="text-xs text-slate-500">{label}</h2><p className="mt-4 text-3xl">{Number(value).toLocaleString("ko-KR")}<span className="ml-2 text-sm text-slate-500">건</span></p></article>)}</div>

@@ -21,22 +21,26 @@ function Panel({item,index}:{item:typeof notices[number];index:number}){
   },[slug]);
 
   return <article id={slug} className="scroll-mt-4 border border-slate-200 bg-white">
+    <div className="relative">
     <h2>
       <button type="button" aria-expanded={open} aria-controls={slug+"-panel"}
         onClick={()=>{setOpen(!open);expand(false)}}
-        className={"flex w-full items-center justify-between gap-2 px-4 py-4 text-left sm:px-6 "+(open?"bg-[#14243a] text-white":"hover:bg-stone-50")}>
-        <span>
+        className={"flex w-full items-center justify-between gap-1 px-2 py-4 text-left sm:px-6 "+(open?"bg-[#14243a] text-white":"hover:bg-stone-50")}>
+        <span className="min-w-0 pr-[112px] sm:pr-36">
           <span className={"block text-xs "+(open?"text-[#e4c68c]":"text-[#866326]")}>0{index+1}　{area} · {kind}</span>
-          <span className="mt-1 block break-keep font-semibold tracking-tight sm:text-lg">{name}</span>
+          <span className="mt-1 block break-keep text-sm font-semibold tracking-tight sm:text-lg">{name}</span>
         </span>
-        <span className="flex shrink-0 items-center gap-1 text-sm">
+        <span className="flex w-14 shrink-0 items-center justify-end text-xs sm:w-16 sm:text-sm">
           {open?"접기":"펼치기"}<ChevronDown size={18} strokeWidth={1.25} className={open?"rotate-180":""}/>
         </span>
       </button>
     </h2>
+      <div className="absolute right-16 top-1/2 -translate-y-1/2 focus-within:z-10 sm:right-24">
+        <Directions hall={item} compact/>
+      </div>
+    </div>
     <div id={slug+"-panel"} hidden={!open}>
     <div className="flex flex-wrap items-center justify-between gap-3 p-4 sm:px-6">
-      <Directions hall={item}/>
       <a href={url} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-2 bg-[#14243a] px-4 text-sm text-white">
         {embed?"원본 열기":"빈소 현황 열기"}<ExternalLink size={16} strokeWidth={1.25}/>
       </a>

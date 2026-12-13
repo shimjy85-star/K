@@ -4,7 +4,7 @@ import { useEffect, useRef, useState, type ReactNode, type MouseEvent } from "re
 import { captureAttribution, trackConversion } from "./lib/tracking";
 import type { EventType } from "./lib/contracts";
 import { motion, useReducedMotion } from "framer-motion";
-import { ArrowDown, ArrowRight, ArrowUpRight, Check, ChevronDown, Flower2, MapPin, Menu, Phone, ShieldCheck, X } from "lucide-react";
+import { ArrowDown, ArrowRight, ArrowUpRight, Check, ChevronDown, Flower2, BookOpen, ScrollText, Flame, MapPin, Menu, Phone, ShieldCheck, X } from "lucide-react";
 
 // 실제 운영 정보로 교체한 후 공개하세요. 번호가 없으면 연결되지 않도록 처리합니다.
 const BRAND = { name: process.env.NEXT_PUBLIC_BRAND_NAME || "포항 장례 비용 안내", phone: process.env.NEXT_PUBLIC_PHONE || "010-8258-5533", phoneLabel: process.env.NEXT_PUBLIC_PHONE || "010-8258-5533", director: "성명 등록 예정" };
@@ -38,7 +38,7 @@ export default function Page() {
   const total = chosen.price + guests[guest].price;
   const selectionKey = `${plan}:${guest}:${burial}`;
   const estimateMeta = { plan: chosen.name, guest: guests[guest].name, burial: burial === 0 ? "화장" : "매장", base_amount_krw: chosen.price * 10000, extra_amount_krw: guests[guest].price * 10000, total_amount_krw: total * 10000 };
-  const navigation = [["계약 전 확인", "philosophy"], ["상조 가격 안내", "estimate"], ["포항 장례식장 찾기", "/funeral-homes/"], ["포항 화장장 찾기", "/crematoria/"], ["1분 예상견적", "estimate"], ["장례 준비", "guide"]];
+  const navigation = [["계약 전 확인", "philosophy"], ["상조 가격 안내", "/cost/"], ["포항 장례식장 찾기", "/funeral-homes/"], ["포항 화장장 찾기", "/crematoria/"], ["1분 예상견적", "estimate"], ["장례 준비", "/funeral-guide/"]];
   const call = async (event: EventType = "phone_click") => {
     if (!BRAND.phone) { setNotice(true); return; }
     if (calling.current) return;
@@ -71,55 +71,86 @@ export default function Page() {
       .site button { cursor: pointer; }
       .site :focus-visible { outline: 2px solid #C5A059; outline-offset: 5px; }
       .site ::selection { background: #C5A059; color: #0F172A; }
+      .memorial {min-height:clamp(535px,calc(100svh - 180px),850px);padding:64px 0}
+      .memorial:before {content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#080e16ad,transparent 75%)}
+      @media(min-width:768px) and (max-width:1050px){.memorial img{object-position:37%}}
+      @media(max-width:767px){
+        .memorial {padding:clamp(110px,21svh,190px) 0 24px;min-height:0}
+        .memorial img{height:75%;object-position:77% center}
+        .memorial:before{background:linear-gradient(0deg,#0b0e12 25%,#0b0e12aa 56%,transparent 91%)}
+        .memorial h1{font-size:min(6.55vw,38px);margin:12px 0}
+        .memorial p{font-size:13px;line-height:1.7}
+        .memorial div.mt-8{display:none}
+        .price-panel{order:1;padding:18px 16px 22px}
+        .price-panel p{font-size:12px;margin-bottom:10px}
+        .price-panel a{padding:10px 14px}
+        .price-panel strong{margin-top:3px}
+        .memorial+nav{order:2}
+      }
+      @media(prefers-reduced-motion:no-preference){
+        @keyframes settle{from{transform:scale(1.07)}to{transform:scale(1)}}
+        @keyframes arrive{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+        .memorial img{animation:settle 4.8s ease-out both}
+        .memorial>div>*{animation:arrive .8s ease-out backwards}
+        .memorial h1{animation-delay:.14s}
+        .memorial p+h1+p{animation-delay:.28s}
+        .memorial div.mt-8{animation-delay:.42s}
+      }
       @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
     `}</style>
 
-    <div className="bg-[#0F172A] px-5 py-2 text-center text-[10px] tracking-wide text-slate-300">상조 가격은 비교용 예시이며 실제 계약 조건에 따라 달라질 수 있습니다.</div>
-    <header className="sticky top-0 z-40 border-b border-[#E2E8F0] bg-[#F8F7F4]/95 backdrop-blur-lg">
-      <div className="mx-auto flex h-24 max-w-[1440px] items-center justify-between gap-6 px-6 lg:px-12">
+
+    <header className="sticky top-0 z-40 border-b border-white/10 bg-[#0c121a] text-white">
+      <div className="mx-auto flex h-16 md:h-20 max-w-[1440px] items-center justify-between gap-6 px-6 lg:px-16">
         <a href="#" aria-label={`${BRAND.name} 홈`} className="flex items-center gap-3">
-          <Flower2 strokeWidth={1.25} size={34} className="text-[#C5A059]" />
-          <span><span className="font-serif block text-xl font-semibold tracking-tight">{BRAND.name}</span><span className="mt-1 block text-[8px] tracking-[.27em] text-[#64748B]">POHANG FUNERAL GUIDE</span></span>
+          <svg width="40" height="40" viewBox="0 0 48 48" fill="none" stroke="#e2c18b" aria-hidden="true">{Array.from({length:12},(_,i)=><path key={i} transform={"rotate("+i*30+" 24 24)"} d="M24 21Q14 11 24 2Q34 11 24 21Z"/>)}</svg>
+          <span><span className="font-serif block text-lg md:text-xl font-semibold tracking-tight">{BRAND.name}</span><span className="mt-1 block text-[8px] tracking-[.27em] text-[#e2c18b]">POHANG FUNERAL GUIDE</span></span>
         </a>
-        <nav aria-label="주 메뉴" className="hidden items-center gap-6 xl:flex">{navigation.map(([label, id]) => <a key={label} href={id.startsWith("/") ? id : "#"+id} className="text-[13px] font-medium transition-colors hover:text-[#a37d3b]">{label}</a>)}</nav>
-        <a {...phoneLink} className="hidden items-center gap-2 border border-[#C5A059] px-4 py-3 text-xs font-semibold md:flex"><Phone size={14} strokeWidth={1.25} />전화 상담 {BRAND.phoneLabel}</a>
+        <nav aria-label="주 메뉴" className="hidden items-center gap-6 xl:flex">{navigation.map(([label, id]) => <a key={label} href={id.startsWith("/") ? id : "#"+id} className="text-[15px] font-medium transition-colors hover:text-[#e2c18b]">{label}</a>)}</nav>
+        <a {...phoneLink} className="hidden items-center gap-2 text-[#e2c18b] text-base font-semibold md:flex"><Phone size={14} strokeWidth={1.25} />전화 상담 {BRAND.phoneLabel}</a>
         <button aria-label={menu ? "메뉴 닫기" : "메뉴 열기"} aria-expanded={menu} aria-controls="mobile-navigation" onClick={() => setMenu(!menu)} className="p-2 xl:hidden">{menu ? <X strokeWidth={1.25} /> : <Menu strokeWidth={1.25} />}</button>
       </div>
-      {menu && <nav id="mobile-navigation" aria-label="모바일 메뉴" className="border-t border-slate-200 bg-[#F8F7F4] px-6 py-4 xl:hidden">{navigation.map(([label, id]) => <a key={label} href={id.startsWith("/") ? id : "#"+id} onClick={() => setMenu(false)} className="block py-3 text-sm">{label}</a>)}</nav>}
+      {menu && <nav id="mobile-navigation" aria-label="모바일 메뉴" className="border-t border-slate-200 bg-[#131c26] max-h-[75svh] overflow-auto px-6 py-4 xl:hidden">{navigation.map(([label, id]) => <a key={label} href={id.startsWith("/") ? id : "#"+id} onClick={() => setMenu(false)} className="block py-3 text-sm">{label}</a>)}</nav>}
     </header>
 
-    <section className="relative isolate flex min-h-[calc(100svh-120px)] items-center overflow-hidden bg-[#0F172A] text-white">
-      <picture className="absolute inset-0 -z-20">
-        <source media="(max-width: 640px)" srcSet="https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=800&h=1200&q=70" />
-        <img alt="" fetchPriority="high" className="h-full w-full object-cover" src="https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=1800&q=75" />
-      </picture>
-      <div className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,rgba(15,23,42,.98)_0%,rgba(15,23,42,.9)_40%,rgba(15,23,42,.45)_100%)]" />
-      <div className="absolute inset-y-16 right-[12%] hidden w-px bg-white/10 lg:block" />
-      <div className="mx-auto w-full max-w-[1440px] px-6 py-8 lg:px-12 lg:py-16">
-        <div>
-          <p className="mb-3 text-sm text-[#d8bd87]">포항 북구·남구 후불제 상조</p>
-          <h1 className="font-serif text-3xl leading-snug sm:text-5xl">포항 가족장 비용과<br />무빈소 장례 가격 안내</h1>
-          <dl className="mt-6 grid max-w-xl grid-cols-2 gap-x-6 gap-y-3">{plans.map(item => <div key={item.name} className="border-t border-white/25 pt-2"><dt className="text-sm text-slate-300">{item.name}</dt><dd className="mt-1 text-xl text-white">{money(item.price)}</dd></div>)}</dl>
-          <p className="mt-4 max-w-xl text-sm leading-6 text-slate-200">상조 서비스 기본 가격 예시입니다. 빈소·안치실 사용료, 음식값, 화장료와 장지 비용은 별도입니다.</p>
-          <div className="mt-5 flex flex-col gap-3 sm:mt-10 sm:flex-row">
-            <a {...phoneLink} className="flex items-center justify-center gap-3 bg-[#C5A059] px-6 py-5 text-sm font-semibold text-[#0F172A] transition-colors hover:bg-[#d5b578]"><Phone size={17} strokeWidth={1.25} />장례 비용 전화 상담<span className="font-semibold">{BRAND.phoneLabel}</span></a>
-            <a href="#estimate" className="flex items-center justify-center gap-6 border border-white/40 px-6 py-5 text-sm transition-colors hover:bg-white/10">1분 만에 장례 비용 계산하기<ArrowUpRight size={17} strokeWidth={1.25} /></a>
-          </div>
-
+<div className="flex flex-col">
+    <section className="memorial relative isolate flex items-center overflow-hidden bg-[#0b0e12] text-white">
+      <img alt="" fetchPriority="high" src="/memorial.webp" className="absolute inset-0 -z-20 h-full w-full object-cover" />
+      <div className="mx-auto w-full max-w-[1440px] px-6 lg:px-16">
+        <p className="flex items-center gap-4 text-sm tracking-widest text-[#edd1a0]"><span className="h-px w-10 bg-current"/>포항 북구 · 남구 후불제 상조</p>
+        <h1 className="my-6 font-serif text-[clamp(1.6rem,4vw,4rem)] leading-[1.48] tracking-[-.055em]">마지막 인사를 나누는 시간,<br/><span className="text-[#efd19b]">가족 곁에 머무실 수 있도록</span></h1>
+        <p className="text-sm leading-7 text-stone-200 sm:text-lg">포항 장례식장 선택부터 발인까지,<br/>지금 필요한 절차와 비용을 함께 살펴드립니다.</p>
+        <div className="mt-8 flex flex-wrap gap-3">
+          <a {...phoneLink} className="hidden items-center gap-3 bg-[#e2c18b] px-6 py-4 font-semibold text-[#111822] transition hover:bg-[#f4d9aa] md:flex"><Phone size={19} strokeWidth={1.25}/>상담 {BRAND.phoneLabel}</a>
+          <a href="#estimate" className="flex items-center gap-6 border border-white/50 px-6 py-4 text-sm transition hover:bg-white/10">1분 예상 견적 <ArrowDown size={17} strokeWidth={1.25}/></a>
         </div>
-        <a href="/funeral-homes/board/" className="mt-5 inline-block border-b border-[#C5A059] py-2 font-semibold text-[#efd69e]">포항 장례식장 7곳 빈소 현황·부고 보기 ↗</a>
-        <nav aria-label="장례 준비 안내" className="mt-6 flex flex-wrap gap-5 text-sm text-slate-200"><a href="/funeral-guide/" className="underline underline-offset-4">임종 전 준비와 상을 당했을 때의 장례 절차</a><a href="/funeral-homes/" className="flex items-center gap-2"><ArrowUpRight size={14} strokeWidth={1.25} />포항 장례식장 11곳 위치·전화</a><a href="/crematoria/" className="flex items-center gap-2"><ArrowUpRight size={14} strokeWidth={1.25}/>포항 화장장 찾기</a></nav>
       </div>
-      <span className="absolute bottom-16 right-10 hidden text-[10px] tracking-[.35em] text-white/40 [writing-mode:vertical-rl] lg:block">POHANG · SINCE YOUR FIRST CALL</span>
     </section>
+    <nav aria-label="장례 준비 안내" className="bg-[#131c26] text-white">
+      <div className="mx-auto grid max-w-[1440px] grid-cols-2 py-3 md:grid-cols-4 lg:px-8">
+        {[
+          {Icon:BookOpen,label:"장례 절차 안내",href:"/funeral-guide/"},
+          {Icon:ScrollText,label:"빈소 현황 · 부고",href:"/funeral-homes/board/"},
+          {Icon:MapPin,label:"장례식장 찾기",href:"/funeral-homes/"},
+          {Icon:Flame,label:"화장장 찾기",href:"/crematoria/"}
+        ].map(({Icon,label,href})=><a key={href} href={href} className="group flex items-center justify-center gap-3 border-white/10 py-4 text-sm transition hover:bg-white/5 even:border-l md:py-6 md:text-base md:[&+a]:border-l">
+          <Icon className="text-[#e2c18b]" size={24} strokeWidth={1.25}/>{label}<ArrowUpRight className="ml-4 hidden text-white/50 transition group-hover:-translate-y-1 lg:block" size={17} strokeWidth={1.25}/>
+        </a>)}
+      </div>
+    </nav>
+    <section aria-label="상조 기본 가격 예시" className="price-panel w-full mx-auto max-w-[1280px] px-6 pt-16 lg:px-12">
+      <p className="mb-4 text-sm">상조 기본 가격 예시 <span className="text-xs text-slate-600">· 시설료, 식대, 화장료, 장지 비용 별도</span></p>
+      <div className="grid grid-cols-2 gap-px bg-stone-200 md:grid-cols-4">{plans.map((item,i)=>
+        <a key={item.name} href="#estimate" onClick={()=>setPlan(i)} className="group bg-white p-4 transition hover:bg-[#f4ecdf] md:p-7">
+          <span className="flex items-center justify-between text-sm">{item.name}<ArrowRight size={16} strokeWidth={1.25} className="transition group-hover:translate-x-1"/></span>
+          <strong className="mt-2 block font-serif text-xl font-medium md:text-3xl">{money(item.price)}</strong>
+        </a>)}</div>
+    </section>
+</div>
 
-    <section aria-label="지역 안내와 견적" className="bg-[#1E293B] text-white"><div className="mx-auto grid max-w-[1440px] grid-cols-2 px-6 py-10 lg:grid-cols-4 lg:px-12">{[
-      ["북구·남구", "포항 장례식장 위치 안내"], ["11곳", "시설별 주소와 전화번호"], ["4가지", "상조 서비스 가격 예시"], ["1분 견적", "조문객 수에 따른 비용 계산"],
-    ].map(([value, label], i) => <div key={value} className={`px-3 py-5 lg:px-7 ${i ? "lg:border-l lg:border-slate-700" : ""}`}><p className="font-serif text-2xl text-[#d8bd87] lg:text-3xl">{value}</p><p className="mt-3 text-[11px] leading-5 text-slate-300">{label}</p></div>)}</div></section>
-
-    <section id="estimate" className="mx-auto max-w-[1280px] px-6 py-24 lg:px-12 lg:py-32">
-      <Reveal><p className="eyebrow text-[10px] font-semibold tracking-[.25em] text-[#9b783d]">01 / TRANSPARENT PRICING</p><div className="mt-5 flex flex-wrap items-end justify-between gap-6"><div><h2 className="font-serif text-3xl leading-relaxed tracking-tight lg:text-[38px]">투명한 장례 비용,<br className="sm:hidden" /> 직접 확인하세요</h2><p className="mt-5 max-w-2xl text-sm leading-7 text-[#64748B]">전화 상담 전, 원하시는 장례 형태를 선택해 보세요.<br />예상 서비스 비용과 포함 내역을 바로 확인하실 수 있습니다.</p></div><span className="border-b border-[#C5A059] pb-2 text-xs text-[#9b783d]">시설료와 식대는 별도</span></div></Reveal>
-      <nav className="mt-6 flex flex-wrap gap-6 underline underline-offset-4"><a href="/cost/">포항 장례 가격 4종 비교</a><a href="/cost/family/">가족장 비용과 조문객별 견적</a><a href="/cost/no-room/">무빈소 장례 절차와 비용</a></nav>
+    <section id="estimate" className="mx-auto max-w-[1280px] px-6 pb-20 pt-14 lg:px-12">
+      <Reveal><p className="eyebrow text-[10px] font-semibold tracking-[.25em] text-[#9b783d]">01 / TRANSPARENT PRICING</p><div className="mt-5 flex flex-wrap items-end justify-between gap-6"><div><h2 className="font-serif text-3xl leading-relaxed tracking-tight lg:text-[38px]">포항 가족장 비용과<br className="sm:hidden" /> 무빈소 장례 가격 계산</h2><p className="mt-5 max-w-2xl text-sm leading-7 text-[#64748B]">전화 상담 전, 원하시는 장례 형태를 선택해 보세요.<br />예상 서비스 비용과 포함 내역을 바로 확인하실 수 있습니다.</p></div><span className="border-b border-[#C5A059] pb-2 text-xs text-[#9b783d]">시설료와 식대는 별도</span></div></Reveal>
+      <nav className="mt-6 flex flex-wrap gap-4 text-sm [&>a]:border-b [&>a]:border-[#b19464] [&>a]:pb-1"><a href="/cost/">포항 장례 가격 4종 비교</a><a href="/cost/family/">가족장 비용과 조문객별 견적</a><a href="/cost/no-room/">무빈소 장례 절차와 비용</a></nav>
       <div className="mt-12 grid items-start gap-10 lg:grid-cols-[1.35fr_1fr] lg:gap-16">
         <Reveal className="space-y-10">
           <fieldset><legend className="mb-5 text-sm font-semibold"><span className="mr-3 text-[#a68142]">01</span>장례 형태를 선택해 주세요</legend><div className="grid grid-cols-1 gap-3 sm:grid-cols-2">{plans.map((item, i) => <button key={item.name} type="button" aria-pressed={plan === i} onClick={() => setPlan(i)} className={`relative border p-5 text-left transition-colors ${plan === i ? "border-[#0F172A] bg-[#0F172A] text-white" : "border-[#E2E8F0] bg-white hover:border-[#C5A059]"}`}><span className="flex items-center justify-between text-sm font-semibold">{item.name}{plan === i && <Check size={16} strokeWidth={1.25} className="text-[#C5A059]" />}</span><span className={`mt-2 block text-[11px] ${plan === i ? "text-slate-400" : "text-[#64748B]"}`}>{item.caption}</span><span className="mt-5 block text-xl tracking-tight">{money(item.price)}</span></button>)}</div></fieldset>
@@ -144,11 +175,11 @@ export default function Page() {
 
     <section id="guide" className="bg-white px-6 py-10 text-center"><a href="/funeral-guide/#checklist" className="underline">임종 전 가족이 함께 확인할 장례 준비 목록</a></section>
 
-    <section id="contact" className="bg-[#eeeae1] px-6 py-16"><Reveal className="mx-auto flex max-w-[1184px] flex-col justify-between gap-8 md:flex-row md:items-center"><div><p className="font-serif text-2xl leading-relaxed">상담만 받으셔도 괜찮습니다.</p><p className="mt-3 text-sm text-[#64748B]">지금 필요한 절차부터 차분하게 안내해 드립니다.</p></div><a {...phoneLink} className="flex items-center gap-5 text-2xl font-medium tracking-tight"><Phone size={24} strokeWidth={1.25} className="text-[#9b783d]" />{BRAND.phoneLabel}<ArrowUpRight size={20} strokeWidth={1.25} /></a></Reveal></section>
+    <section id="contact" className="bg-[#17212d] text-white px-6 py-20"><Reveal className="mx-auto flex max-w-[1184px] flex-col justify-between gap-8 md:flex-row md:items-center"><div><p className="font-serif text-2xl leading-relaxed">상담만 받으셔도 괜찮습니다.</p><p className="mt-3 text-sm text-[#d2dae3]">지금 필요한 절차부터 차분하게 안내해 드립니다.</p></div><a {...phoneLink} className="flex items-center gap-4 text-[#e2c18b] text-2xl md:text-4xl font-medium tracking-tight"><Phone size={24} strokeWidth={1.25} className="text-[#e2c18b]" />{BRAND.phoneLabel}<ArrowUpRight size={20} strokeWidth={1.25} /></a></Reveal></section>
 
-    <footer className="bg-[#0F172A] px-6 pb-36 pt-16 text-slate-300 md:pb-12"><div className="mx-auto max-w-[1184px]"><p>{BRAND.name} · 경상북도 포항시</p><a {...phoneLink} className="my-5 block text-2xl text-white">상담 {BRAND.phoneLabel}</a><p className="text-sm">이 사이트는 장례 비용 비교를 위한 안내 페이지입니다. 실제 계약 전 제공 업체와 요금 및 서비스 범위를 확인하세요.</p><details className="mt-6 text-sm"><summary>개인정보 처리 안내</summary><p className="mt-3">견적은 기기에서 계산됩니다. 전화 버튼은 기기의 전화 앱을 열며, 이 페이지는 통화 내용이나 전화번호를 수집하지 않습니다. 문의 {BRAND.phoneLabel}</p></details></div></footer>
+    <footer className="bg-[#0c121a] px-6 pb-36 pt-16 text-slate-300 md:pb-12"><div className="mx-auto max-w-[1184px]"><p className="font-serif text-lg text-white">{BRAND.name} · 경상북도 포항시</p><nav className="my-6 flex flex-wrap gap-5 text-sm">{navigation.map(([label,id])=><a key={id} href={id.startsWith("/")?id:"#"+id}>{label}</a>)}</nav><p className="text-sm">이 사이트는 장례 비용 비교를 위한 안내 페이지입니다. 실제 계약 전 제공 업체와 요금 및 서비스 범위를 확인하세요.</p><details className="mt-6 text-sm"><summary>개인정보 처리 안내</summary><p className="mt-3">견적은 기기에서 계산됩니다. 전화 버튼은 기기의 전화 앱을 열며, 이 페이지는 통화 내용이나 전화번호를 수집하지 않습니다. 문의 {BRAND.phoneLabel}</p></details></div></footer>
 
-    <div className="fixed inset-x-0 bottom-0 z-50 border-t border-[#d9d5cb] md:hidden"><p className="bg-[#F8F7F4] px-3 py-2 text-center text-[10px] text-[#64748B]">상담만 받으셔도 괜찮습니다. 절차부터 안내해 드립니다.</p><div className="grid grid-cols-[.8fr_1.2fr] bg-[#0F172A] pb-[env(safe-area-inset-bottom)]"><a href="#estimate" className="flex items-center justify-center py-5 text-xs text-white">견적 계산기</a><a {...phoneLink} className="flex items-center justify-center gap-2 bg-[#C5A059] py-5 text-xs font-semibold text-[#0F172A]"><Phone size={16} strokeWidth={1.25} />전화 {BRAND.phoneLabel}</a></div></div>
+    <div className="fixed inset-x-0 bottom-0 z-50 border-t border-[#d9d5cb] md:hidden"><p className="bg-[#F8F7F4] px-3 py-2 text-center text-[10px] text-[#64748B]">상담만 받으셔도 괜찮습니다. 절차부터 안내해 드립니다.</p><div className="grid grid-cols-[.8fr_1.2fr] bg-[#0F172A] pb-[env(safe-area-inset-bottom)]"><a href="#estimate" className="flex items-center justify-center py-5 text-xs text-white">견적 계산기</a><a {...phoneLink} className="flex items-center justify-center gap-2 bg-[#e2c18b] py-5 text-[13px] font-semibold text-[#0F172A]"><Phone size={16} strokeWidth={1.25} />전화 {BRAND.phoneLabel}</a></div></div>
     {notice && <div role="status" className="fixed inset-x-4 top-32 z-[60] mx-auto flex max-w-md items-start gap-4 border border-[#C5A059] bg-[#F8F7F4] p-5 shadow-lg"><div><p className="text-sm font-semibold">실제 상담 번호를 등록해 주세요</p><p className="mt-2 text-xs leading-6 text-[#64748B]">현재는 브랜드 시안으로, 상담 전화번호가 아직 등록되지 않았습니다. 실제 운영 시 전화 상담을 이용하실 수 있습니다.</p></div><button type="button" aria-label="안내 닫기" onClick={() => setNotice(false)} className="shrink-0 p-1"><X size={17} strokeWidth={1.25} /></button></div>}
   </main>;
 }

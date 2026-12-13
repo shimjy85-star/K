@@ -9,7 +9,7 @@ export const metadata={
 export default function Page(){
   return <main className="min-h-screen bg-[#F8F7F4] pb-16">
     <header className="bg-[#0F172A] text-white">
-      <div className="mx-auto max-w-[1580px] px-4 py-6 sm:px-8">
+      <div className="mx-auto max-w-5xl px-4 py-6 sm:px-8">
         <nav className="flex flex-wrap justify-between gap-3 border-b border-white/20 pb-5 text-sm">
           <a className="font-serif text-[#e4c68c]" href="/">포항 장례 비용 안내</a>
           <a href="/crematoria/">포항 화장장 찾기 ↗</a>

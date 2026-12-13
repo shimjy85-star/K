@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { GuideCall } from "./phone";
+import { Checklist } from "./checklist";
 
 export const metadata: Metadata = {
   title: "포항 장례 절차와 임종 전 준비사항",
@@ -19,13 +20,30 @@ const questions = [
 export default function Guide() {
   return <main className="mx-auto max-w-3xl px-6 py-10">
     <a href="/" className="text-sm underline">포항예원상조 홈</a>
-    <h1 className="font-serif mt-8 text-3xl leading-relaxed">포항에서 장례를 준비하는 가족을 위한 안내</h1>
+    <h1 className="font-serif mt-8 text-3xl leading-relaxed">포항 장례 절차와 부모님 임종 전 준비사항</h1>
     <p className="mt-4 leading-7">임종 전 준비부터 빈소 문의까지, 지금 필요한 순서부터 확인하세요.</p>
     <GuideCall />
-    {questions.map(([title, body]) => <section key={title} className="mt-8 border-t border-slate-300 pt-6">
+    <nav aria-label="상황별 장례 안내" className="mt-5 grid gap-3 text-sm underline underline-offset-4 sm:grid-cols-2">
+      <a href="#before">임종 전 가족이 준비할 것</a>
+      <a href="#hospital">병원에서 상을 당했을 때</a>
+      <a href="#checklist">장례 준비 목록 체크하기</a>
+      <a href="#call">장례식장 전화 문의 예시</a>
+    </nav>
+    {questions.map(([title, body],i) => <section id={["nursing","small","before","hospital","room","without-room"][i]} key={title} className="mt-8 scroll-mt-5 border-t border-slate-300 pt-6">
       <h2 className="font-serif text-xl leading-relaxed">{title}</h2><p className="mt-3 leading-8">{body}</p>
     </section>)}
-    <nav className="my-8 flex flex-wrap gap-4 underline"><a href="/cost/">포항 가족장·무빈소 장례 예상 비용</a><a href="/funeral-homes/">포항 장례식장 위치 확인</a></nav>
+    <section id="call" className="mt-8 scroll-mt-5 bg-[#0F172A] p-6 text-white">
+      <h2 className="font-serif text-xl">포항 장례식장에 전화할 때 이렇게 물어보세요</h2>
+      <p className="my-4 leading-7">“지금 포항 ○○병원에 있습니다. 오늘 안치가 가능한가요? 병원에서 오는 차량 비용과 안치료를 각각 알려주세요.”</p>
+      <p className="mb-4 leading-7">“가까운 가족 20명 정도 모일 예정입니다. 작은 빈소를 쓰는 경우와 빈소 없이 입관만 하는 경우에 시설비가 얼마나 다른가요?”</p>
+      <a className="text-[#e4c68c] underline" href="/funeral-homes/">북구·남구 장례식장 11곳 전화번호 찾기</a>
+    </section>
+    <Checklist />
+    <nav className="my-8 grid gap-4 underline">
+      <a href="/cost/family/">조문을 받는 가족장 비용과 인력 구성</a>
+      <a href="/cost/no-room/">무빈소 장례 비용과 입관 절차</a>
+      <a href="/cost/">상조 상품 4종 가격 비교</a>
+    </nav>
     <p className="text-sm text-slate-600">지역 시설 이용 절차 참고 · <a className="underline" href="https://web9.pmc.or.kr/front/funeral/guide.do">포항의료원 장례식장 이용 안내</a></p>
   </main>;
 }

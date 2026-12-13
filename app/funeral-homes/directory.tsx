@@ -8,11 +8,20 @@ export default function Directory() {
   const [area, setArea] = useState("전체");
   const [query, setQuery] = useState("");
   useEffect(() => {
-    const hash = location.hash.slice(1);
-    for (const district of ["북구","남구"]) {
-      if (hash === encodeURIComponent(district)) setArea(district);
-    }
+    const sync = () => {
+      const district = ["북구","남구"].find(a => location.hash === "#"+encodeURIComponent(a));
+      setArea(district ?? "전체");
+    };
+    sync();
+    window.addEventListener("hashchange", sync);
+    return () => window.removeEventListener("hashchange", sync);
   }, []);
+  const choose = (district:string) => {
+    const url = new URL(location.href);
+    url.hash = district === "전체" ? "" : district;
+    if (url.href !== location.href) history.pushState(null, "", url);
+    setArea(district);
+  };
   const normalize = (s:string) => s.replace(/\s|전문/g,"").toLowerCase();
   const words = query.trim().split(/\s+/).map(normalize);
   const results = halls.filter(h => {
@@ -29,14 +38,14 @@ export default function Directory() {
         <input type="search" className="min-w-0 grow py-2" aria-label="시설명 또는 주소 검색" placeholder="장례식장 이름 또는 주소 검색" value={query} onChange={e=>setQuery(e.target.value)} />
       </label>
       <div className="flex w-full bg-slate-100 p-1 sm:w-auto">
-        {["전체","북구","남구"].map(a=><button key={a} aria-pressed={area===a} onClick={()=>setArea(a)}
+        {["전체","북구","남구"].map(a=><button id={a} key={a} aria-pressed={area===a} onClick={()=>choose(a)}
           className="flex-1 whitespace-nowrap px-5 py-2 text-sm aria-pressed:bg-[#14243a] aria-pressed:text-white">{a}</button>)}
       </div>
     </div>
     <p role="status" className="my-5 text-sm text-slate-600">{area} · {results.length}곳</p>
     {!results.length && <div className="border border-slate-200 bg-white p-8 text-center">
       <p className="mb-4">일치하는 장례식장이 없습니다. 지역을 바꾸거나 이름 일부로 검색해 보세요.</p>
-      <button className="action" onClick={()=>{setQuery("");setArea("전체");}}>검색 초기화</button>
+      <button className="action" onClick={()=>{setQuery("");choose("전체");}}>검색 초기화</button>
     </div>}
     <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
       {results.map(h=><article key={h.slug} className="flex flex-col border border-[#dedfdc] bg-white p-5 transition hover:border-[#ba9756] hover:shadow-md">

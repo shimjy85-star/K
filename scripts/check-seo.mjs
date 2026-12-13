@@ -7,6 +7,15 @@ assert(urls.length, "사이트맵이 비었습니다. SITE_URL을 지정해 다�
 const origin = new URL(urls[0]).origin;
 assert(origin.startsWith("https://"));
 assert(read("robots.txt").includes("Sitemap: " + origin + "/sitemap.xml"));
+for (const path of ["/admin/", "/obituary/", "/api/"]) {
+  assert(read("robots.txt").includes("Disallow: "+path), path+" robots.txt");
+}
+for (const path of ["admin/dashboard/", "obituary/create/", "obituary/view/"]) {
+  assert(/<meta name="robots"[^>]*noindex/.test(read(path+"index.html")),path+" noindex");
+}
+if (process.env.NAVER_SITE_VERIFICATION) {
+  assert(read("index.html").includes('name="naver-site-verification" content="'+process.env.NAVER_SITE_VERIFICATION+'"'),"네이버 소유 확인 태그 누락");
+}
 const paths = readdirSync("out", {recursive:true}).map(p=>p.replaceAll("\\","/"))
   .filter(p=>/(^|\/)index\.html$/.test(p) && !/^(admin|obituary|404|_not-found)\//.test(p))
   .map(p=>"/"+p.slice(0,-10));
@@ -23,9 +32,15 @@ for (const path of reachable) {
   assert(desc && !descriptions.has(desc),path+" description");
   titles.add(title);
   descriptions.add(desc);
-  for (const [,link] of html.matchAll(/<a\b[^>]*\bhref="(\/[^"]*)"/g)) {
-    const target = new URL(link,origin).pathname;
-    if (paths.includes(target)) reachable.add(target);
+  for (const [,link] of html.matchAll(/<a\b[^>]*\bhref="([/#][^"]*)"/g)) {
+    const {pathname:target,hash,origin:host} = new URL(link,origin+path);
+    if (host !== origin || /^\/(admin|api|obituary)\//.test(target)) continue;
+    assert(paths.includes(target),path+" → "+link);
+    reachable.add(target);
+    if (hash) {
+      const destination = read(target.slice(1)+"index.html");
+      assert(destination.includes('id="'+decodeURIComponent(hash.slice(1))+'"'),path+" → "+link);
+    }
   }
 }
 assert.deepEqual([...reachable].sort(), paths.sort());

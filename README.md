@@ -24,12 +24,12 @@ Node.js 22.13 이상을 사용하세요(검증 환경 Node 26). npm 패키지는
 ```powershell
 npm ci
 Copy-Item .env.example .env.local
-Copy-Item .dev.vars.example .dev.vars
+node scripts/local-key.mjs
 ```
 
-`.env.local`의 `NEXT_PUBLIC_PHONE`을 실제 전화번호로 바꾸세요. 비어 있으면 전화 연결 및 전화 이벤트 기록을 수행하지 않습니다. `NEXT_PUBLIC_` 값은 빌드 시 포함되므로 변경 후 다시 빌드해야 합니다.
+기본 상담번호는 010-8258-5533입니다. 변경하려면 .env.local의 NEXT_PUBLIC_PHONE을 설정한 뒤 다시 빌드하세요.
 
-`.dev.vars`의 `ADMIN_TOKEN`을 32~512자의 무작위 비밀 값으로 바꾸세요. 비밀키에는 `NEXT_PUBLIC_`를 붙이지 마세요. 관리자 키는 관리자 화면에서만 입력하며 브라우저 저장소에 보관하지 않습니다. 운영에는 HTTPS를 사용하세요.
+`.dev.vars`의 ADMIN_TOKEN은 최초 미리보기에서 자동 생성됩니다. 기존 파일은 유지하므로 직접 만든 파일에는 32~512자 무작위 키를 설정하세요. 비밀키에는 `NEXT_PUBLIC_`를 붙이지 마세요. 관리자 키는 관리자 화면에서만 입력하며 브라우저 저장소에 보관하지 않습니다. 운영에는 HTTPS를 사용하세요.
 
 ```powershell
 npm run build
@@ -43,10 +43,9 @@ Worker 주소에서 프론트와 API를 함께 확인할 수 있습니다. `npm 
 
 ```powershell
 npx wrangler login
-npx wrangler d1 create pohang-yewon-db
 ```
 
-출력된 실제 DB UUID를 `wrangler.jsonc`의 `database_id`에 입력하세요. 현재 0으로 채운 값은 자리표시자입니다.
+기존 pohang-yewon-db가 두 Wrangler 설정에 연결되어 있습니다.
 
 ```powershell
 npm run db:migrate:remote
@@ -54,7 +53,7 @@ npx wrangler secret put ADMIN_TOKEN
 npm run deploy
 ```
 
-관리자 화면에서 위 비밀 값으로 접속합니다. 실제 Cloudflare 계정 생성·원격 DB 마이그레이션·비밀키 등록·배포는 이 저장소 작성 과정에서 수행하지 않았습니다.
+초기 원격 마이그레이션은 완료했습니다. 운영 관리자 키 등록과 사이트 배포는 공개 시점에 진행하세요.
 
 ## Pages 배포 (대안)
 
@@ -107,6 +106,6 @@ npx wrangler deploy --dry-run
 
 API 테스트는 실제 SQLite에서 SQL을 실행하며 파라미터 바인딩, 기간/KST 집계, 최근 30건 제한, JSON 왕복, 관리자 인증, 잘못된 요청, DB 오류를 확인합니다. D1 결과 형태만 테스트 어댑터로 제공합니다. 브라우저에서는 아래 임시 SQLite 서버로 UTM 포함 견적 완료 → 관리자 대시보드 집계, 부고장 등록 → 공유 URL 열기 → 새로고침 흐름을 확인했습니다. 실제 Cloudflare D1을 사용한 브라우저 검증은 아닙니다.
 
-이 PC에서는 `workerd`가 Windows 접근 위반으로 종료되어 Wrangler 로컬 D1 통합 실행을 확인하지 못했습니다. SQL/API 테스트와 Next 프로덕션 빌드, Workers dry-run 및 Pages 번들 생성은 별도로 검증합니다. 해당 문제가 있는 PC에서 UI만 확인하려면 빌드 후 `npx tsx tests/preview.ts`를 사용할 수 있습니다. 이 서버는 `127.0.0.1:8788`에만 바인딩하며 테스트용 메모리 SQLite를 사용합니다. 테스트 관리자 키는 `tests/preview.ts`에 명시되어 있고 실제 운영 인증과 관계없습니다. 종료 시 모든 테스트 데이터가 사라집니다.
+Windows에서 Visual C++ x64 런타임 업데이트 후 로컬 D1 마이그레이션이 정상 실행됩니다.
 
 공식 참고: [Workers 정적 자산 바인딩](https://developers.cloudflare.com/workers/static-assets/binding/), [Pages Advanced Mode](https://developers.cloudflare.com/pages/functions/advanced-mode/).

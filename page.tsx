@@ -101,7 +101,7 @@ export default function Page() {
           </div>
 
         </div>
-        <nav aria-label="장례 준비 안내" className="mt-6 flex flex-wrap gap-5 text-sm text-slate-200"><a href="/funeral-guide/" className="underline underline-offset-4">임종 전 준비와 상을 당했을 때의 장례 절차</a><a href="#network" className="flex items-center gap-2"><ArrowDown size={14} strokeWidth={1.25} />포항 장례식장 위치</a></nav>
+        <nav aria-label="장례 준비 안내" className="mt-6 flex flex-wrap gap-5 text-sm text-slate-200"><a href="/funeral-guide/" className="underline underline-offset-4">임종 전 준비와 상을 당했을 때의 장례 절차</a><a href="/funeral-homes/" className="flex items-center gap-2"><ArrowUpRight size={14} strokeWidth={1.25} />포항 장례식장 11곳 위치·전화</a></nav>
       </div>
       <span className="absolute bottom-16 right-10 hidden text-[10px] tracking-[.35em] text-white/40 [writing-mode:vertical-rl] lg:block">POHANG · SINCE YOUR FIRST CALL</span>
     </section>

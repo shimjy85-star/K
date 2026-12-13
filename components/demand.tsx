@@ -1,0 +1,44 @@
+"use client";
+import { useState } from "react";
+
+const keywords = [
+          ["포항시민장례식장*",610,"2,720"], ["포항의료원장례식장*",300,800],
+          ["포항장례식장*",130,700], ["포항성모병원장례식장*",130,590],
+          ["포항세명기독병원장례식장*",120,560], ["포항국화원장례식장",150,520],
+          ["포항장례","10 미만",40], ["포항무빈소장례","10 미만",20],
+          ["포항무빈소장례비용","10 미만",10],
+          ...["포항장례비용","포항장례가격","포항가족장비용","포항가족장","포항상조","포항후불제상조"].map(term=>[term,"10 미만","10 미만"])
+        ];
+
+export function Demand() {
+  const [mobile, setMobile] = useState(true);
+  const top = keywords.slice(0,6).map(([name,pc,phone]) => ({
+    name, value: Number(String(mobile ? phone : pc).replace(",",""))
+  })).sort((a,b)=>b.value-a.value);
+  return <section className="my-6 border border-slate-200 bg-white p-5 md:p-8">
+    <div className="flex flex-wrap items-center justify-between gap-4">
+      <div><h2 className="text-xl font-semibold">네이버 월간 검색량</h2>
+        <p className="mt-2 text-xs text-slate-500">네이버 키워드 도구 · 2026. 12. 13. 조회 · 전국 기준</p></div>
+      <div className="bg-slate-100 p-1">{["모바일","PC"].map((label,i)=>
+        <button key={label} aria-pressed={mobile===(i===0)} onClick={()=>setMobile(i===0)} className="px-5 py-2 text-sm aria-pressed:bg-[#14243a] aria-pressed:text-white">{label}</button>)}</div>
+    </div>
+    <div className="my-7 space-y-5">{top.map(row=>
+      <div key={row.name} className="grid grid-cols-[1fr_auto] items-center gap-2 text-sm md:grid-cols-[12rem_1fr_5rem]">
+        <span>{row.name}</span>
+        <div className="order-last col-span-2 h-3 bg-slate-100 md:order-none md:col-span-1">
+          <div className="h-full bg-[#355775] transition-all" style={{width:100*row.value/top[0].value+"%"}}/>
+        </div>
+        <strong className="text-right tabular-nums">{row.value.toLocaleString("ko-KR")}회</strong>
+      </div>)}</div>
+    <p className="mb-4 text-xs text-slate-500">* 네이버 일부노출 표시 · 검색량에는 조문객의 위치 검색도 포함될 수 있습니다.</p>
+    <details className="border-b pb-5">
+      <summary className="font-serif text-lg">전체 검색어 15개 비교</summary>
+      <p className="my-4 text-sm text-slate-600">네이버 키워드 도구에서 조회한 검색어별 월간 검색수입니다. 지역 필터 없이 집계했으며 조회일 기준 고정 자료입니다. 별표(*)는 네이버의 일부노출 표시입니다.</p>
+      <table className="w-full text-left text-sm">
+        <thead><tr><th>검색어</th><th>PC</th><th>모바일</th></tr></thead>
+        <tbody>{keywords.map(([term,pc,mobile])=><tr key={term} className="border-t"><td className="py-2">{term}</td><td>{pc}</td><td>{mobile}</td></tr>)}</tbody>
+      </table>
+    </details>
+
+  </section>;
+}

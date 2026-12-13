@@ -60,21 +60,6 @@ export function SearchPerformance({token,days}: {token:string;days:number}) {
   const clicks = visible.reduce((sum,row) => sum + row.clicks, 0);
   const rate = (c: number, n: number) => n ? (100*c/n).toFixed(1) + "%" : "—";
   return <section className="my-8 border border-slate-200 bg-white p-6">
-    <details className="border-b pb-5">
-      <summary className="font-serif text-lg">네이버 월간 검색 수요 · 2026년 12월 13일 조회</summary>
-      <p className="my-4 text-sm text-slate-600">네이버 키워드 도구에서 조회한 검색어별 월간 검색수입니다. 지역 필터 없이 집계했으며 위 기간 선택과 무관합니다. 별표(*)는 네이버의 일부노출 표시입니다.</p>
-      <table className="w-full text-left text-sm">
-        <thead><tr><th>검색어</th><th>PC</th><th>모바일</th></tr></thead>
-        <tbody>{[
-          ["포항시민장례식장*",610,"2,720"], ["포항의료원장례식장*",300,800],
-          ["포항장례식장*",130,700], ["포항성모병원장례식장*",130,590],
-          ["포항세명기독병원장례식장*",120,560], ["포항국화원장례식장",150,520],
-          ["포항장례","10 미만",40], ["포항무빈소장례","10 미만",20],
-          ["포항무빈소장례비용","10 미만",10],
-          ...["포항장례비용","포항장례가격","포항가족장비용","포항가족장","포항상조","포항후불제상조"].map(term=>[term,"10 미만","10 미만"])
-        ].map(([term,pc,mobile])=><tr key={term} className="border-t"><td className="py-2">{term}</td><td>{pc}</td><td>{mobile}</td></tr>)}</tbody>
-      </table>
-    </details>
     <h3 className="mt-8 font-serif text-lg">네이버 검색 유입 후 행동</h3><p className="my-3 text-sm">선택 기간에 네이버 검색이나 네이버 UTM으로 확인된 유입의 전환입니다. 검색어가 전달된 경우에만 표시됩니다.</p>
     {naver.length ? <table className="w-full text-left"><thead><tr><th>검색어</th><th>전화·상담 클릭</th><th>견적 완료</th></tr></thead><tbody>{naver.map(r=><tr key={r.term}><td>{r.term}</td><td>{r.calls}</td><td>{r.estimates}</td></tr>)}</tbody></table> : <p>기간 내 네이버 전환 기록이 없습니다.</p>}
     <a className="underline" href="https://searchadvisor.naver.com/console/wmt/board" target="_blank" rel="noreferrer">네이버 서치어드바이저에서 자연검색 노출·클릭 확인</a>

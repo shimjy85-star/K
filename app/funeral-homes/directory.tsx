@@ -1,0 +1,46 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import { ArrowUpRight, MapPin, Phone, Search } from "lucide-react";
+import { halls } from "../../lib/halls";
+
+export default function Directory() {
+  const [area, setArea] = useState("전체");
+  const [query, setQuery] = useState("");
+  useEffect(() => {
+    const hash = location.hash.slice(1);
+    for (const district of ["북구","남구"]) {
+      if (hash === encodeURIComponent(district)) setArea(district);
+    }
+  }, []);
+  const normalize = (s:string) => s.replace(/\s|전문/g,"").toLowerCase();
+  const results = halls.filter(h => (area === "전체" || h.area === area) &&
+    normalize(h.name + h.address).includes(normalize(query)));
+  return <>
+    <div className="relative -mt-8 flex flex-wrap items-center gap-3 border border-slate-200 bg-white p-3 shadow-lg shadow-slate-900/5">
+      <label className="flex min-w-0 grow items-center gap-3 px-2">
+        <Search size={20} strokeWidth={1.5} />
+        <input type="search" className="min-w-0 grow py-2" aria-label="시설명 또는 주소 검색" placeholder="장례식장 이름 또는 주소 검색" value={query} onChange={e=>setQuery(e.target.value)} />
+      </label>
+      <div className="flex w-full bg-slate-100 p-1 sm:w-auto">
+        {["전체","북구","남구"].map(a=><button key={a} aria-pressed={area===a} onClick={()=>setArea(a)}
+          className="flex-1 whitespace-nowrap px-5 py-2 text-sm aria-pressed:bg-[#14243a] aria-pressed:text-white">{a}</button>)}
+      </div>
+    </div>
+    <p role="status" className="my-5 text-sm text-slate-600">{area} · {results.length}곳</p>
+    {!results.length && <button className="action" onClick={()=>{setQuery("");setArea("전체");}}>검색 초기화</button>}
+    <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+      {results.map(h=><article key={h.slug} className="flex flex-col border border-[#dedfdc] bg-white p-5 transition hover:border-[#ba9756] hover:shadow-md">
+        <a className="grow" href={"/funeral-homes/"+h.slug+"/"}>
+          <div className="flex items-center justify-between text-sm text-[#886329]">{h.area}<ArrowUpRight size={19} strokeWidth={1.25}/></div>
+          <h2 className="mt-3 break-keep text-lg font-semibold tracking-tight">{h.name}</h2>
+          <p className="mb-5 mt-2 text-sm text-slate-500">{h.address}</p>
+        </a>
+        <div className="flex gap-2 text-sm">
+          <a className="flex min-h-12 grow items-center justify-center gap-2 bg-[#14243a] text-white" href={"tel:"+h.phone}><Phone size={15} strokeWidth={1.25}/>{h.phone}</a>
+          <a className="flex items-center gap-1 border border-slate-300 px-3" href={"https://map.naver.com/p/search/"+encodeURIComponent(h.address)}><MapPin size={16} strokeWidth={1.25}/>지도</a>
+        </div>
+      </article>)}
+    </div>
+  </>;
+}

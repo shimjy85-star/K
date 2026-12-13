@@ -1,4 +1,4 @@
-import { halls } from "../../lib/halls";
+import Directory from "./directory";
 import { GuideCall } from "../funeral-guide/phone";
 
 export const metadata = {
@@ -8,33 +8,25 @@ export const metadata = {
 };
 
 export default function Homes() {
-  return <main className="mx-auto max-w-4xl px-5 py-10">
-    <a className="underline" href="/">포항예원상조 홈</a>
-    <h1 className="font-serif my-6 text-3xl">포항 장례식장 위치와 전화번호</h1>
-    <p className="leading-7">빈소를 알아보실 때는 예상 조문객 수를 알려주고 빈소와 안치실의 하루 사용료, 입관실 비용, 음식 최소 주문량을 물어보세요.</p>
-    <p className="my-4 text-sm text-slate-600"><a className="underline" href="https://www.gb.go.kr/Main/open_contents/section/ftc/page.do?LARGE_CODE=1130&MEDIUM_CODE=40&SMALL_CODE=150&mnu_uid=16490">경상북도 장례식장 현황</a> · 2025년 1월 기준. 방문 전 운영 여부와 빈소를 확인하세요.</p>
-    <section className="my-6 border-y border-slate-300 py-5">
-      <h2 className="mb-3 font-semibold">이름으로 바로 찾기</h2>
-      <div className="grid grid-cols-2 gap-2 text-sm">
-        {halls.map(h => <a className="bg-white p-3 underline underline-offset-4" key={h.slug} href={"/funeral-homes/"+h.slug+"/"}>
-          {h.name.replace("전문장례식장","장례식장").replace("경상북도","").replace("교원예움 ","").replace("쉴낙원 ","")}
-        </a>)}
+  return <main>
+    <header className="bg-[#101d32] text-white">
+      <div className="mx-auto max-w-6xl px-5 pb-16 pt-6 md:px-10">
+        <nav className="flex items-center justify-between border-b border-white/20 pb-5">
+          <a className="font-serif text-xl text-[#e4c68c]" href="/">포항예원상조</a>
+          <a className="text-sm" href="/#estimate">장례 비용 계산하기 ↗</a>
+        </nav>
+        <h1 className="font-serif mt-9 text-3xl md:text-4xl">포항 장례식장 찾기</h1>
+        <p className="mt-3 text-sm leading-6 text-slate-300">북구와 남구 11곳의 위치를 확인하고 빈소에 직접 문의하세요.</p>
       </div>
-    </section>
-    <nav className="flex gap-6 underline"><a href="#북구">북구 5곳</a><a href="#남구">남구 6곳</a></nav>
-    {["북구","남구"].map(area => <section key={area} id={area}>
-      <h2 className="font-serif my-6 text-2xl">{area}</h2>
-      <div className="grid gap-4 md:grid-cols-2">{halls.filter(h=>h.area===area).map(h =>
-        <article key={h.name} className="border border-slate-200 bg-white p-5">
-          <h3 className="font-semibold"><a className="underline underline-offset-4" href={"/funeral-homes/"+h.slug+"/"}>{h.name} 이용 안내</a></h3>
-          <p className="my-3 text-sm">{h.address}</p>
-          <div className="flex flex-wrap justify-between gap-3 text-sm underline">
-            <a href={"tel:"+h.phone}>시설 문의 {h.phone}</a>
-            <a href={"https://map.naver.com/p/search/"+encodeURIComponent(h.address)}>네이버 지도</a>
-          </div>
-        </article>)}</div>
-    </section>)}
-    <GuideCall />
-    <a className="mt-5 block underline" href="/#estimate">상조 상품 비용 계산하기</a>
+    </header>
+    <div className="mx-auto max-w-6xl px-5 pb-16 md:px-10">
+      <Directory />
+      <aside className="mt-8 border-l-2 border-[#bd9855] bg-white p-6">
+        <h2 className="font-serif text-xl">빈소를 정하기 전이라면</h2>
+        <p className="mt-3 text-sm leading-7">조문객 수를 알려주고 빈소와 안치실의 하루 사용료, 입관실 비용, 음식 최소 주문량을 물어보세요.</p>
+        <div className="max-w-sm"><GuideCall /></div>
+      </aside>
+      <p className="mt-6 text-xs leading-6 text-slate-500"><a className="underline" href="https://www.gb.go.kr/Main/open_contents/section/ftc/page.do?LARGE_CODE=1130&MEDIUM_CODE=40&SMALL_CODE=150&mnu_uid=16490">경상북도 장례식장 현황</a> · 2025년 1월 기준. 방문 전 시설에 운영 여부를 확인하세요.</p>
+    </div>
   </main>;
 }

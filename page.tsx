@@ -57,8 +57,6 @@ export default function Page() {
 
   return <main className="site bg-[#F8F7F4] text-[#1E293B]">
     <style jsx global>{`
-      @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;500;600;700&display=swap');
-      @import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css');
       html { scroll-behavior: smooth; scroll-padding-top: 108px; }
       body { margin: 0; background: #F8F7F4; }
       .site { font-family: 'Pretendard', sans-serif; -webkit-font-smoothing: antialiased; }
@@ -85,11 +83,14 @@ export default function Page() {
     </header>
 
     <section className="relative isolate flex min-h-[calc(100svh-120px)] items-center overflow-hidden bg-[#0F172A] text-white">
-      <div role="img" aria-label="차분한 추모 공간의 꽃" className="absolute inset-0 -z-20 bg-cover bg-center" style={{ backgroundImage: "url('https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=2400&q=85')" }} />
+      <picture className="absolute inset-0 -z-20">
+        <source media="(max-width: 640px)" srcSet="https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=800&h=1200&q=70" />
+        <img alt="" fetchPriority="high" className="h-full w-full object-cover" src="https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=1800&q=75" />
+      </picture>
       <div className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,rgba(15,23,42,.98)_0%,rgba(15,23,42,.9)_40%,rgba(15,23,42,.45)_100%)]" />
       <div className="absolute inset-y-16 right-[12%] hidden w-px bg-white/10 lg:block" />
       <div className="mx-auto w-full max-w-[1440px] px-6 py-8 lg:px-12 lg:py-16">
-        <Reveal>
+        <div>
           <p className="mb-3 text-sm text-[#d8bd87]">포항 북구·남구 후불제 상조</p>
           <h1 className="font-serif text-3xl leading-snug sm:text-5xl">포항 가족장 비용과<br />무빈소 장례 가격 안내</h1>
           <dl className="mt-6 grid max-w-xl grid-cols-2 gap-x-6 gap-y-3">{plans.map(item => <div key={item.name} className="border-t border-white/25 pt-2"><dt className="text-sm text-slate-300">{item.name}</dt><dd className="mt-1 text-xl text-white">{money(item.price)}</dd></div>)}</dl>
@@ -99,7 +100,7 @@ export default function Page() {
             <a href="#estimate" className="flex items-center justify-center gap-6 border border-white/40 px-6 py-5 text-sm transition-colors hover:bg-white/10">1분 만에 장례 비용 계산하기<ArrowUpRight size={17} strokeWidth={1.25} /></a>
           </div>
 
-        </Reveal>
+        </div>
         <nav aria-label="장례 준비 안내" className="mt-6 flex flex-wrap gap-5 text-sm text-slate-200"><a href="/funeral-guide/" className="underline underline-offset-4">임종 전 준비와 상을 당했을 때의 장례 절차</a><a href="#network" className="flex items-center gap-2"><ArrowDown size={14} strokeWidth={1.25} />포항 장례식장 위치</a></nav>
       </div>
       <span className="absolute bottom-16 right-10 hidden text-[10px] tracking-[.35em] text-white/40 [writing-mode:vertical-rl] lg:block">POHANG · SINCE YOUR FIRST CALL</span>

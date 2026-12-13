@@ -8,6 +8,8 @@ export const metadata: Metadata = {
 };
 
 const questions = [
+  ["요양병원에서 임종을 앞두고 있다면 무엇을 물어볼까요?", "병동에 야간 연락을 받을 가족의 번호와 예비 연락처를 남기세요. 임종 후에는 어느 창구에서 서류를 받고, 다른 장례식장으로 옮길 때 병원과 이송 담당자가 어디에서 만나는지 확인하세요. 가족이 멀리 있다면 현장에 먼저 도착할 사람을 정해 두세요."],
+  ["포항에서 가족끼리 작게 장례를 준비하려면요?", "조문을 받는 시간을 짧게 정할지, 빈소 없이 가족만 모일지 먼저 상의하세요. 흥해나 오천 등 가족이 출발하는 곳을 기준으로 안치 시설까지의 이동과 발인 당일 모일 장소를 함께 정하면 좋습니다."],
   ["부모님 임종을 앞두고 무엇을 준비할까요?", "가족 중 병원·장례식장과 연락할 한 사람을 먼저 정하세요. 고인이 원하신 종교 예식이나 장지가 있는지, 조문을 받을지 가족끼리 이야기해 두면 빈소를 알아볼 때 도움이 됩니다. 영정에 쓸 사진은 가족이 가지고 있는 사진 중에서 골라두셔도 됩니다."],
   ["병원에서 상을 당하면 어디에 먼저 연락하나요?", "담당 의료진에게 사망 확인과 서류 발급 창구를 안내받으세요. 이용하려는 장례식장에는 고인이 계신 병원과 희망 장례 형태를 알려주고, 안치 가능 여부와 이송 시간·비용을 확인하세요. 빈소와 발인 일정이 정해진 뒤 부고를 전하면 장소나 시간을 다시 알리는 일을 줄일 수 있습니다."],
   ["포항 장례식장에 빈소를 문의할 때 무엇을 물어볼까요?", "가족장이라면 예상 조문객 수부터 알려주세요. 빈소 사용료와 안치료의 계산 단위, 접객 음식 주문 기준, 입관실 사용료를 각각 물어보세요. 야간에는 이송 접수 장소와 가족이 들어갈 출입구도 확인해 두세요."],
@@ -23,7 +25,7 @@ export default function Guide() {
     {questions.map(([title, body]) => <section key={title} className="mt-8 border-t border-slate-300 pt-6">
       <h2 className="font-serif text-xl leading-relaxed">{title}</h2><p className="mt-3 leading-8">{body}</p>
     </section>)}
-    <nav className="my-8 flex flex-wrap gap-4 underline"><a href="/#estimate">포항 가족장·무빈소 장례 예상 비용</a><a href="/#network">포항 장례식장 위치 확인</a></nav>
+    <nav className="my-8 flex flex-wrap gap-4 underline"><a href="/#estimate">포항 가족장·무빈소 장례 예상 비용</a><a href="/funeral-homes/">포항 장례식장 위치 확인</a></nav>
     <p className="text-sm text-slate-600">지역 시설 이용 절차 참고 · <a className="underline" href="https://web9.pmc.or.kr/front/funeral/guide.do">포항의료원 장례식장 이용 안내</a></p>
   </main>;
 }

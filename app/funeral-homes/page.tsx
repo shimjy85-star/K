@@ -18,7 +18,7 @@ export default function Homes() {
       <h2 className="font-serif my-6 text-2xl">{area}</h2>
       <div className="grid gap-4 md:grid-cols-2">{halls.filter(h=>h.area===area).map(h =>
         <article key={h.name} className="border border-slate-200 bg-white p-5">
-          <h3 className="font-semibold">{h.name}</h3>
+          <h3 className="font-semibold"><a className="underline underline-offset-4" href={"/funeral-homes/"+h.slug+"/"}>{h.name} 이용 안내</a></h3>
           <p className="my-3 text-sm">{h.address}</p>
           <div className="flex flex-wrap justify-between gap-3 text-sm underline">
             <a href={"tel:"+h.phone}>시설 문의 {h.phone}</a>

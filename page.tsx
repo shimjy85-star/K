@@ -38,7 +38,7 @@ export default function Page() {
   const total = chosen.price + guests[guest].price;
   const selectionKey = `${plan}:${guest}:${burial}`;
   const estimateMeta = { plan: chosen.name, guest: guests[guest].name, burial: burial === 0 ? "화장" : "매장", base_amount_krw: chosen.price * 10000, extra_amount_krw: guests[guest].price * 10000, total_amount_krw: total * 10000 };
-  const navigation = [["계약 전 확인", "philosophy"], ["상조 가격 안내", "estimate"], ["포항 장례식장 가이드", "network"], ["1분 예상견적", "estimate"], ["장례 준비", "guide"]];
+  const navigation = [["계약 전 확인", "philosophy"], ["상조 가격 안내", "estimate"], ["포항 장례식장 찾기", "/funeral-homes/"], ["포항 화장장 찾기", "/crematoria/"], ["1분 예상견적", "estimate"], ["장례 준비", "guide"]];
   const call = async (event: EventType = "phone_click") => {
     if (!BRAND.phone) { setNotice(true); return; }
     if (calling.current) return;
@@ -81,11 +81,11 @@ export default function Page() {
           <Flower2 strokeWidth={1.25} size={34} className="text-[#C5A059]" />
           <span><span className="font-serif block text-xl font-semibold tracking-tight">{BRAND.name}</span><span className="mt-1 block text-[8px] tracking-[.27em] text-[#64748B]">POHANG FUNERAL GUIDE</span></span>
         </a>
-        <nav aria-label="주 메뉴" className="hidden items-center gap-6 xl:flex">{navigation.map(([label, id]) => <a key={label} href={`#${id}`} className="text-[13px] font-medium transition-colors hover:text-[#a37d3b]">{label}</a>)}</nav>
+        <nav aria-label="주 메뉴" className="hidden items-center gap-6 xl:flex">{navigation.map(([label, id]) => <a key={label} href={id.startsWith("/") ? id : "#"+id} className="text-[13px] font-medium transition-colors hover:text-[#a37d3b]">{label}</a>)}</nav>
         <a {...phoneLink} className="hidden items-center gap-2 border border-[#C5A059] px-4 py-3 text-xs font-semibold md:flex"><Phone size={14} strokeWidth={1.25} />전화 상담 {BRAND.phoneLabel}</a>
         <button aria-label={menu ? "메뉴 닫기" : "메뉴 열기"} aria-expanded={menu} aria-controls="mobile-navigation" onClick={() => setMenu(!menu)} className="p-2 xl:hidden">{menu ? <X strokeWidth={1.25} /> : <Menu strokeWidth={1.25} />}</button>
       </div>
-      {menu && <nav id="mobile-navigation" aria-label="모바일 메뉴" className="border-t border-slate-200 bg-[#F8F7F4] px-6 py-4 xl:hidden">{navigation.map(([label, id]) => <a key={label} href={`#${id}`} onClick={() => setMenu(false)} className="block py-3 text-sm">{label}</a>)}</nav>}
+      {menu && <nav id="mobile-navigation" aria-label="모바일 메뉴" className="border-t border-slate-200 bg-[#F8F7F4] px-6 py-4 xl:hidden">{navigation.map(([label, id]) => <a key={label} href={id.startsWith("/") ? id : "#"+id} onClick={() => setMenu(false)} className="block py-3 text-sm">{label}</a>)}</nav>}
     </header>
 
     <section className="relative isolate flex min-h-[calc(100svh-120px)] items-center overflow-hidden bg-[#0F172A] text-white">
@@ -108,7 +108,7 @@ export default function Page() {
 
         </div>
         <a href="/funeral-homes/board/" className="mt-5 inline-block border-b border-[#C5A059] py-2 font-semibold text-[#efd69e]">포항 장례식장 7곳 빈소 현황·부고 보기 ↗</a>
-        <nav aria-label="장례 준비 안내" className="mt-6 flex flex-wrap gap-5 text-sm text-slate-200"><a href="/funeral-guide/" className="underline underline-offset-4">임종 전 준비와 상을 당했을 때의 장례 절차</a><a href="/funeral-homes/" className="flex items-center gap-2"><ArrowUpRight size={14} strokeWidth={1.25} />포항 장례식장 11곳 위치·전화</a></nav>
+        <nav aria-label="장례 준비 안내" className="mt-6 flex flex-wrap gap-5 text-sm text-slate-200"><a href="/funeral-guide/" className="underline underline-offset-4">임종 전 준비와 상을 당했을 때의 장례 절차</a><a href="/funeral-homes/" className="flex items-center gap-2"><ArrowUpRight size={14} strokeWidth={1.25} />포항 장례식장 11곳 위치·전화</a><a href="/crematoria/" className="flex items-center gap-2"><ArrowUpRight size={14} strokeWidth={1.25}/>포항 화장장 찾기</a></nav>
       </div>
       <span className="absolute bottom-16 right-10 hidden text-[10px] tracking-[.35em] text-white/40 [writing-mode:vertical-rl] lg:block">POHANG · SINCE YOUR FIRST CALL</span>
     </section>

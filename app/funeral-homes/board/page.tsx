@@ -12,6 +12,7 @@ export default function Page(){
       <div className="mx-auto max-w-[1580px] px-4 py-6 sm:px-8">
         <nav className="flex flex-wrap justify-between gap-3 border-b border-white/20 pb-5 text-sm">
           <a className="font-serif text-[#e4c68c]" href="/">포항 장례 비용 안내</a>
+          <a href="/crematoria/">포항 화장장 찾기 ↗</a>
           <a href="/funeral-homes/">장례식장 11곳 위치·전화 ↗</a>
         </nav>
         <h1 className="mt-7 font-serif text-2xl leading-snug md:text-4xl">포항 장례식장 빈소 현황</h1>

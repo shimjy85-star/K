@@ -37,11 +37,11 @@ export default async function Facility(props: Props) {
       <a className="action" href={"tel:"+h.phone}>시설 문의 {h.phone}</a>
       <a className="border border-slate-400 p-3 text-center" href={"https://map.naver.com/p/search/"+encodeURIComponent(h.address)}>네이버 지도에서 위치 보기</a>
     </div>
-    <p className="text-sm leading-6 text-slate-600">포항예원상조가 정리한 지역 정보입니다. 주소와 연락처는 <a className="underline" href="https://www.gb.go.kr/Main/open_contents/section/ftc/page.do?LARGE_CODE=1130&MEDIUM_CODE=40&SMALL_CODE=150&mnu_uid=16490">경상북도 2025년 1월 시설 목록</a> 기준입니다. 출발 전 시설에 빈소 호실과 출입구를 확인하세요.</p>
+    <p className="text-sm leading-6 text-slate-600">주소와 연락처는 <a className="underline" href="https://www.gb.go.kr/Main/open_contents/section/ftc/page.do?LARGE_CODE=1130&MEDIUM_CODE=40&SMALL_CODE=150&mnu_uid=16490">경상북도 2025년 1월 시설 목록</a> 기준입니다. 출발 전 시설에 빈소 호실과 출입구를 확인하세요.</p>
     <h2 className="font-serif mb-3 mt-8 text-xl">빈소와 비용을 문의할 때</h2>
     <blockquote className="border-l-2 border-[#C5A059] bg-white p-5 leading-8">“{h.name}에 가족장을 문의드립니다. 조문객은 약 50명인데 작은 빈소를 사용할 수 있을까요? 오늘 저녁부터 모실 경우 안치료와 빈소 사용료는 언제부터 계산되나요?”</blockquote>
     <p className="mt-4 leading-7">빈소 없이 진행하실 경우에는 안치실과 입관실만 이용할 수 있는지, 가족이 모일 공간과 이용 시간이 어떻게 되는지 확인하세요.</p>
-    <h2 className="font-serif mb-3 mt-8 text-xl">포항예원상조 의전 비용</h2>
+    <h2 className="font-serif mb-3 mt-8 text-xl">상조 의전 비용 예시</h2>
     <div className="flex flex-wrap gap-4 underline"><a href="/cost/family/">가족장 비용</a><a href="/cost/no-room/">무빈소 장례 비용</a></div>
     <GuideCall />
     <h2 className="font-serif mb-4 mt-9 text-xl">{h.area}의 다른 장례식장</h2>

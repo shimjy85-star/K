@@ -52,7 +52,7 @@ export default function Dashboard() {
     <header className="bg-[#101d32] text-white">
       <div className="mx-auto max-w-6xl px-5 py-8 md:px-10">
         <nav className="flex flex-wrap items-center gap-5 text-sm">
-          <a href="/" className="mr-auto font-serif text-lg text-[#e4c68c]">포항예원상조</a>
+          <a href="/" className="mr-auto font-serif text-lg text-[#e4c68c]">포항 장례 비용 안내</a>
           <a href="/funeral-homes/">장례식장 안내</a><a href="/obituary/create/">부고장 등록</a>
         </nav>
         <h1 className="mt-9 text-3xl font-semibold">검색과 상담 현황</h1>

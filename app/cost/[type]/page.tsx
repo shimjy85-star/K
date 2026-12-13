@@ -35,7 +35,7 @@ export default async function Cost({params}: Props) {
   const guide = guides[type];
   const plan = plans[guide.index];
   return <main className="mx-auto max-w-2xl px-5 py-8">
-    <a className="text-sm underline" href="/">포항예원상조 홈</a>
+    <a className="text-sm underline" href="/">포항 장례 비용 안내 홈</a>
     <h1 className="font-serif my-5 text-3xl leading-snug">{guide.title}</h1>
     <p className="leading-7">{guide.intro}</p>
     <section className="my-6 bg-[#0F172A] p-6 text-white">

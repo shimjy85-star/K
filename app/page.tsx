@@ -3,7 +3,7 @@ import Home from "../page";
 export default function Page() {
   const website = {
     "@context": "https://schema.org", "@type": "WebSite",
-    name: process.env.NEXT_PUBLIC_BRAND_NAME || "포항예원상조",
+    name: process.env.NEXT_PUBLIC_BRAND_NAME || "포항 장례 비용 안내",
     url: process.env.SITE_URL, inLanguage: "ko-KR",
   };
   return <><script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(website).replaceAll("<", "\\u003c")}} /><Home /></>;

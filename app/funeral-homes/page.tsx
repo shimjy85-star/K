@@ -12,7 +12,7 @@ export default function Homes() {
     <header className="bg-[#101d32] text-white">
       <div className="mx-auto max-w-6xl px-5 pb-16 pt-6 md:px-10">
         <nav className="flex items-center justify-between border-b border-white/20 pb-5">
-          <a className="font-serif text-xl text-[#e4c68c]" href="/">포항예원상조</a>
+          <a className="font-serif text-xl text-[#e4c68c]" href="/">포항 장례 비용 안내</a>
           <a className="text-sm" href="/#estimate">장례 비용 계산하기 ↗</a>
         </nav>
         <h1 className="font-serif mt-9 text-3xl md:text-4xl">포항 장례식장 찾기</h1>

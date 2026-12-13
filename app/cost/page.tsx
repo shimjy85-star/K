@@ -10,7 +10,7 @@ export const metadata = {
 
 export default function Prices() {
   return <main className="mx-auto max-w-3xl px-5 py-8 leading-7">
-    <a className="text-sm underline" href="/">포항예원상조 홈</a>
+    <a className="text-sm underline" href="/">포항 장례 비용 안내 홈</a>
     <h1 className="mt-6 font-serif text-3xl">포항 장례 비용 비교</h1>
     <p className="mt-4">아래 금액은 후불제 상조 서비스의 기본 가격 예시입니다. 총예산을 잡을 때는 장례식장 시설료와 음식값, 화장료 또는 장지 비용을 더하세요.</p>
     <GuideCall />

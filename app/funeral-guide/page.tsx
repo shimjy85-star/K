@@ -19,7 +19,7 @@ const questions = [
 
 export default function Guide() {
   return <main className="mx-auto max-w-3xl px-6 py-10">
-    <a href="/" className="text-sm underline">포항예원상조 홈</a>
+    <a href="/" className="text-sm underline">포항 장례 비용 안내 홈</a>
     <h1 className="font-serif mt-8 text-3xl leading-relaxed">포항 장례 절차와 부모님 임종 전 준비사항</h1>
     <p className="mt-4 leading-7">임종 전 준비부터 빈소 문의까지, 지금 필요한 순서부터 확인하세요.</p>
     <GuideCall />

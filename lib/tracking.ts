@@ -8,6 +8,7 @@ let landing = "";
 let attribution: Attribution = {};
 
 export function captureAttribution() {
+  if (process.env.NEXT_PUBLIC_DISABLE_TRACKING === "1") return;
   if (typeof window === "undefined") return;
   if (enteredAt !== undefined) return;
   enteredAt = performance.now();
@@ -52,6 +53,7 @@ export function deviceType(): "mobile" | "desktop" | "tablet" {
 
 // 제한된 대기 후 전화 연결을 계속합니다. 저장 실패를 성공 로그로 처리하지 않습니다.
 export async function trackConversion(event_type: EventType, meta?: Record<string, unknown>): Promise<boolean> {
+  if (process.env.NEXT_PUBLIC_DISABLE_TRACKING === "1") return false;
   captureAttribution();
   try {
     const response = await fetch("/api/conversions", {

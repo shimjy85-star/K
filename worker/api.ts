@@ -7,6 +7,7 @@ export interface Env {
   DB: D1Database;
   ASSETS: Fetcher;
   ADMIN_TOKEN?: string;
+  DISABLE_TRACKING?: string;
 }
 class HttpError extends Error {
   constructor(public status: number, public code: string, message: string) { super(message); }
@@ -73,6 +74,7 @@ export async function handleApi(request: Request, env: Env): Promise<Response> {
       return json(await searchReport(env, days));
     }
     if (path === "/api/conversions") {
+      if (env.DISABLE_TRACKING === "1") throw new HttpError(503, "TRACKING_DISABLED", "전환 기록을 사용하지 않습니다.");
       if (request.method !== "POST") return methodNotAllowed("POST");
       const input = conversionSchema.parse(await body(request));
       const result = await env.DB.prepare(`INSERT INTO conversions

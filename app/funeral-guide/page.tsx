@@ -25,7 +25,7 @@ export default function Guide() {
     {questions.map(([title, body]) => <section key={title} className="mt-8 border-t border-slate-300 pt-6">
       <h2 className="font-serif text-xl leading-relaxed">{title}</h2><p className="mt-3 leading-8">{body}</p>
     </section>)}
-    <nav className="my-8 flex flex-wrap gap-4 underline"><a href="/#estimate">포항 가족장·무빈소 장례 예상 비용</a><a href="/funeral-homes/">포항 장례식장 위치 확인</a></nav>
+    <nav className="my-8 flex flex-wrap gap-4 underline"><a href="/cost/">포항 가족장·무빈소 장례 예상 비용</a><a href="/funeral-homes/">포항 장례식장 위치 확인</a></nav>
     <p className="text-sm text-slate-600">지역 시설 이용 절차 참고 · <a className="underline" href="https://web9.pmc.or.kr/front/funeral/guide.do">포항의료원 장례식장 이용 안내</a></p>
   </main>;
 }

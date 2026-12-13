@@ -3,6 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
+    "check:seo": "node scripts/check-seo.mjs",
     "dev": "next dev",
     "build": "next build --webpack",
     "preview": "wrangler dev",

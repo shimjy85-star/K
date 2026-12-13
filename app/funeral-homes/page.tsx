@@ -21,6 +21,7 @@ export default function Homes() {
     </header>
     <div className="mx-auto max-w-6xl px-5 pb-16 md:px-10">
       <Directory />
+      <a className="mt-8 block underline" href="/cost/">상조 가격과 장례식장 별도 비용 비교하기</a>
       <aside className="mt-8 border-l-2 border-[#bd9855] bg-white p-6">
         <h2 className="font-serif text-xl">빈소를 정하기 전이라면</h2>
         <p className="mt-3 text-sm leading-7">조문객 수를 알려주고 빈소와 안치실의 하루 사용료, 입관실 비용, 음식 최소 주문량을 물어보세요.</p>

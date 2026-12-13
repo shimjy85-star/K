@@ -26,7 +26,7 @@ export async function generateMetadata({params}: Props) {
   const {type} = await params;
   const guide = guides[type];
   return {
-    title: guide.title, description: guide.intro + " 상조 기본 가격과 별도 시설 비용, 운구 차량 구성을 확인하세요.",
+    title: guide.title, description: plans[guide.index].name + " 상조 기본 가격 예시 " + plans[guide.index].price + "만 원. " + guide.intro + " 시설료와 식대는 별도입니다.",
     ...(process.env.SITE_URL && {alternates:{canonical:new URL("/cost/"+type+"/",process.env.SITE_URL).href}}),
   };
 }
@@ -50,6 +50,7 @@ export default async function Cost({params}: Props) {
     <h2 className="font-serif mb-3 mt-9 text-xl">{guide.question}</h2>
     <p className="leading-8">{guide.answer}</p>
     <nav className="mt-8 grid gap-4 border-t pt-6 underline">
+      <a href="/cost/">포항 장례 비용 4가지 상품 비교</a>
       <a href={guide.other}>{guide.link}</a><a href="/funeral-homes/">장례식장에 시설 비용 문의하기</a>
       <a href="/funeral-guide/">임종 전 준비와 장례 절차</a>
     </nav>

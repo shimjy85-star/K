@@ -42,7 +42,7 @@ export function SearchPerformance({token,days}: {token:string;days:number}) {
   const [error, setError] = useState("");
   const [filter, setFilter] = useState("");
   const [paths, setPaths] = useState<{landing:string; destination:string; calls:number; estimates:number}[]>([]);
-  const labels = new Map([["/", "홈"], ["/cost/family/", "가족장"], ["/cost/no-room/", "무빈소"], ["/funeral-homes/", "장례식장"], ["/funeral-guide/", "장례 절차"]]);
+  const labels = new Map([["/", "홈"], ["/cost/", "가격 비교"], ["/cost/family/", "가족장"], ["/cost/no-room/", "무빈소"], ["/funeral-homes/", "장례식장"], ["/funeral-guide/", "장례 절차"]]);
   const [naver,setNaver] = useState<{term:string; calls:number; estimates:number}[]>([]);
   useEffect(() => {
     const controller = new AbortController();

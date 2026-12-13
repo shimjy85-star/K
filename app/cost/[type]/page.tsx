@@ -25,8 +25,10 @@ export function generateStaticParams() {
 export async function generateMetadata({params}: Props) {
   const {type} = await params;
   const guide = guides[type];
+  const title = type === "family" ? "포항 가족장 비용 | 50명·100명 견적 비교" : "포항 무빈소 장례 비용 | 안치·입관·발인 절차";
+  const description = type === "family" ? "실속 가족장 상조 비용 예시로 50명 이하 260만 원, 100명 내외 290만 원을 비교하세요. 식대와 시설료 별도." : "포항 무빈소 가족장 상조 가격 예시 180만 원의 포함 품목과 별도 안치료·입관실 비용 확인 방법을 안내합니다.";
   return {
-    title: guide.title, description: plans[guide.index].name + " 상조 기본 가격 예시 " + plans[guide.index].price + "만 원. " + guide.intro + " 시설료와 식대는 별도입니다.",
+    title: {absolute:title}, description, openGraph: {title, description, locale:"ko_KR"},
     ...(process.env.SITE_URL && {alternates:{canonical:new URL("/cost/"+type+"/",process.env.SITE_URL).href}}),
   };
 }
@@ -47,6 +49,12 @@ export default async function Cost({params}: Props) {
     <a className="underline" href={"/?plan="+type+"#estimate"}>이 상품으로 예상 비용 계산하기</a>
     <h2 className="font-serif mb-3 mt-9 text-xl">기본 가격에 포함된 항목</h2>
     <p className="leading-8">{[plan.staff,plan.vehicle,...plan.items].join(" · ")}</p>
+    {type === "family" && <section className="my-7 bg-white p-5">
+      <h2 className="font-serif text-xl">조문객 수에 따른 상조 비용 예시</h2>
+      {["50명 이하 · 기본 인력","100명 내외 · 도우미 2명 추가","200명 이상 · 도우미 4명 추가"].map((label,i)=>
+        <p key={label} className="mt-3 flex flex-wrap justify-between gap-2 border-t pt-3 text-sm">{label}<strong>{plan.price+i*30}만 원</strong></p>)}
+      <a className="mt-4 inline-block underline" href="/cost/#facility-cost">포항의료원 시설료 따로 계산하기</a>
+    </section>}
     <h2 className="font-serif mb-3 mt-9 text-xl">{guide.question}</h2>
     <p className="leading-8">{guide.answer}</p>
     <nav className="mt-8 grid gap-4 border-t pt-6 underline">

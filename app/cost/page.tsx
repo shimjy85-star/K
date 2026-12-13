@@ -1,8 +1,9 @@
 import { plans } from "../../lib/plans";
+import { FacilityCost } from "../../components/facility-cost";
 import { GuideCall } from "../funeral-guide/phone";
 
-const title = "포항 장례 비용 비교 | 후불제 상조 가격과 장례식장 별도 비용";
-const description = "포항 무빈소 가족장 180만 원부터 실속 가족장 260만 원, 일반장 360만 원, 프리미엄 의전 480만 원까지 상조 가격 예시와 별도로 확인할 시설료·식대를 비교하세요.";
+const title = "포항 장례 비용 비교와 장례식장 사용료 계산";
+const description = "포항 후불제 상조 4종 가격 예시를 비교하고 포항의료원 일반실과 안치실 이용 시간을 입력해 시설 비용을 계산하세요.";
 export const metadata = {
   title, description, openGraph: { title, description, locale: "ko_KR" },
   ...(process.env.SITE_URL && {alternates: {canonical: new URL("/cost/", process.env.SITE_URL).href}}),
@@ -13,6 +14,7 @@ export default function Prices() {
     <a className="text-sm underline" href="/">포항 장례 비용 안내 홈</a>
     <h1 className="mt-6 font-serif text-3xl">포항 장례 비용 비교</h1>
     <p className="mt-4">아래 금액은 후불제 상조 서비스의 기본 가격 예시입니다. 총예산을 잡을 때는 장례식장 시설료와 음식값, 화장료 또는 장지 비용을 더하세요.</p>
+    <a className="mt-4 block underline" href="#facility-cost">포항의료원 빈소·안치실 사용료 계산하기</a>
     <GuideCall />
     <section className="my-7 divide-y divide-slate-200 border border-slate-200 bg-white px-5">
       {plans.map((plan,i)=><article className="py-5" key={plan.name}>
@@ -22,6 +24,7 @@ export default function Prices() {
         {i<2 && <a className="mt-2 inline-block text-sm underline" href={i ? "/cost/family/" : "/cost/no-room/"}>{plan.name} 포함 내역 보기</a>}
       </article>)}
     </section>
+    <FacilityCost />
     <h2 className="font-serif text-xl">조문객 100명이면 얼마가 더 들까요?</h2>
     <p className="my-3">실속 가족장 {plans[1].price}만 원에 도우미 2명을 추가하면 상조 비용은 {plans[1].price+30}만 원입니다. 식대는 장례식장에 최소 주문 수량과 추가 주문 단위를 물어보고 실제 식사 인원으로 계산하세요.</p>
     <a className="action" href="/?plan=family#estimate">조문객 수에 맞춰 견적 계산하기</a>

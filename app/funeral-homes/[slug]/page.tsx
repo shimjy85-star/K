@@ -1,3 +1,4 @@
+import { notices } from "../../../lib/notice-sources";
 import { notFound } from "next/navigation";
 import { halls } from "../../../lib/halls";
 import { GuideCall } from "../../funeral-guide/phone";
@@ -33,6 +34,7 @@ export default async function Facility(props: Props) {
     <nav className="flex gap-4 text-sm underline"><a href="/">홈</a><a href={"/funeral-homes/#"+h.area}>포항 {h.area} 장례식장</a></nav>
     <h1 className="font-serif my-6 break-keep text-3xl leading-relaxed">{h.name}</h1>
     <p className="text-lg">{h.address}</p>
+    {notices.some(n=>n.slug===h.slug)&&<a className="mt-4 inline-block underline" href={"/funeral-homes/board/#"+h.slug}>빈소 현황·부고 확인하기 ↗</a>}
     <div className="my-5 grid gap-3 sm:grid-cols-2">
       <a className="action" href={"tel:"+h.phone}>시설 문의 {h.phone}</a>
       <a className="border border-slate-400 p-3 text-center" href={"https://map.naver.com/p/search/"+encodeURIComponent(h.address)}>네이버 지도에서 위치 보기</a>

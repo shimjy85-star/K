@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { ArrowUpRight, MapPin, Phone, Search } from "lucide-react";
 import { halls } from "../../lib/halls";
+import { Directions } from "../../components/directions";
 
 export default function Directory() {
   const [area, setArea] = useState("전체");
@@ -52,8 +53,9 @@ export default function Directory() {
         <a className="grow" href={"/funeral-homes/"+h.slug+"/"}>
           <div className="flex items-center justify-between text-sm text-[#886329]">{h.area}<ArrowUpRight size={19} strokeWidth={1.25}/></div>
           <h2 className="mt-3 break-keep text-lg font-semibold tracking-tight">{h.name}</h2>
-          <p className="mb-5 mt-2 text-sm text-slate-500">{h.address}</p>
+          <p className="mt-2 text-sm text-slate-500">{h.address}</p>
         </a>
+        <div className="my-3"><Directions hall={h}/></div>
         <div className="flex gap-2 text-sm">
           <a className="flex min-h-12 grow items-center justify-center gap-2 bg-[#14243a] text-white" href={"tel:"+h.phone}><Phone size={15} strokeWidth={1.25}/>{h.phone}</a>
           <a className="flex items-center gap-1 border border-slate-300 px-3" href={"https://map.naver.com/p/search/"+encodeURIComponent(h.address)}><MapPin size={16} strokeWidth={1.25}/>지도</a>

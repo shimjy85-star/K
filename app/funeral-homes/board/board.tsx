@@ -2,6 +2,7 @@
 import {useState} from "react";
 import {ExternalLink, Maximize2, Minimize2, Phone, RefreshCw, MapPin} from "lucide-react";
 import {notices} from "../../../lib/notice-sources";
+import {Directions} from "../../../components/directions";
 
 function Panel({item,index}:{item:typeof notices[number];index:number}){
   const [version,reload]=useState(0);
@@ -9,9 +10,12 @@ function Panel({item,index}:{item:typeof notices[number];index:number}){
   const {slug,name,url,kind,area,address,phone,embed}=item;
   return <article id={slug} className={"min-w-0 scroll-mt-4 border border-slate-200 bg-white target:border-[#b28b45] "+(large?"lg:col-span-2":"")}>
     <div className="flex flex-wrap items-center justify-between gap-3 p-4 sm:px-6">
+      <div className="flex w-full flex-wrap items-center justify-between gap-2">
       <div>
         <p className="text-xs font-semibold text-[#866326]">0{index+1}　{area} · {kind}</p>
         <h2 className="mt-1 break-keep text-lg font-semibold tracking-tight">{name}</h2>
+      </div>
+      <Directions hall={item}/>
       </div>
       <a href={url} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-2 bg-[#14243a] px-4 text-sm text-white">
         {embed?"원본 열기":"빈소 현황 열기"}<ExternalLink size={16} strokeWidth={1.25}/>

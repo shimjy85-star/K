@@ -1,4 +1,5 @@
 import { notices } from "../../../lib/notice-sources";
+import { Directions } from "../../../components/directions";
 import { notFound } from "next/navigation";
 import { halls } from "../../../lib/halls";
 import { GuideCall } from "../../funeral-guide/phone";
@@ -32,7 +33,10 @@ export default async function Facility(props: Props) {
   return <main className="mx-auto max-w-2xl px-5 py-9">
     <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(data).replaceAll("<","\\u003c")}} />
     <nav className="flex gap-4 text-sm underline"><a href="/">홈</a><a href={"/funeral-homes/#"+h.area}>포항 {h.area} 장례식장</a></nav>
-    <h1 className="font-serif my-6 break-keep text-3xl leading-relaxed">{h.name}</h1>
+    <div id="directions" className="my-6 flex flex-wrap items-center justify-between gap-3">
+      <h1 className="font-serif break-keep text-3xl leading-relaxed">{h.name}</h1>
+      <Directions hall={h}/>
+    </div>
     <p className="text-lg">{h.address}</p>
     {notices.some(n=>n.slug===h.slug)&&<a className="mt-4 inline-block underline" href={"/funeral-homes/board/#"+h.slug}>빈소 현황·부고 확인하기 ↗</a>}
     <div className="my-5 grid gap-3 sm:grid-cols-2">

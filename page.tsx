@@ -46,7 +46,7 @@ export default function Page() {
   const total = chosen.price + guests[guest].price;
   const selectionKey = `${plan}:${guest}:${burial}`;
   const estimateMeta = { plan: chosen.name, guest: guests[guest].name, burial: burial === 0 ? "화장" : "매장", base_amount_krw: chosen.price * 10000, extra_amount_krw: guests[guest].price * 10000, total_amount_krw: total * 10000 };
-  const navigation = [["계약 전 확인", "philosophy"], ["빈소 현황", "/funeral-homes/board/"], ["상조 가격 안내", "/cost/"], ["장례식장 찾기", "/funeral-homes/"], ["화장장 찾기", "/crematoria/"], ["1분 예상견적", "estimate"], ["장례 준비", "/funeral-guide/"]];
+  const navigation = [["장례서비스", "services"], ["장지 안내", "resting-place"], ["빈소 현황", "/funeral-homes/board/"], ["상조 가격 안내", "/cost/"], ["장례식장 찾기", "/funeral-homes/"], ["화장장 찾기", "/crematoria/"], ["1분 예상견적", "estimate"], ["계약 전 확인", "philosophy"]];
   const call = async (event: EventType = "phone_click") => {
     if (!BRAND.phone) { setNotice(true); return; }
     if (calling.current) return;
@@ -123,7 +123,7 @@ export default function Page() {
           <svg width="40" height="40" viewBox="0 0 48 48" fill="none" stroke="#e2c18b" aria-hidden="true">{Array.from({length:12},(_,i)=><path key={i} transform={"rotate("+i*30+" 24 24)"} d="M24 21Q14 11 24 2Q34 11 24 21Z"/>)}</svg>
           <span><span className="font-serif block text-lg md:text-xl font-semibold tracking-tight">{BRAND.name}</span><span className="mt-1 block text-[8px] tracking-[.27em] text-[#e2c18b]">POHANG FUNERAL GUIDE</span></span>
         </a>
-        <nav aria-label="주 메뉴" className="hidden items-center gap-6 xl:flex">{navigation.map(([label, id]) => <a key={label} href={id.startsWith("/") ? id : "#"+id} className="text-[15px] font-medium transition-colors hover:text-[#e2c18b]">{label}</a>)}</nav>
+        <nav aria-label="주 메뉴" className="hidden items-center gap-4 xl:flex">{navigation.map(([label, id]) => <a key={label} href={id.startsWith("/") ? id : "#"+id} className="text-[15px] font-medium transition-colors hover:text-[#e2c18b]">{label}</a>)}</nav>
         <a {...phoneLink} className="hidden items-center gap-2 text-[#e2c18b] text-base font-semibold md:flex"><Phone size={14} strokeWidth={1.25} />전화 상담 {BRAND.phoneLabel}</a>
         <button aria-label={menu ? "메뉴 닫기" : "메뉴 열기"} aria-expanded={menu} aria-controls="mobile-navigation" onClick={() => setMenu(!menu)} className="p-2 xl:hidden">{menu ? <X strokeWidth={1.25} /> : <Menu strokeWidth={1.25} />}</button>
       </div>
@@ -172,6 +172,37 @@ export default function Page() {
       </div>
     </section>
 
+    <div className="bg-white">
+      {[
+        { id:"services", title:"장례서비스", photo:"/tribute.jpg", alt:"흰 국화 꽃송이", intro:"장례를 준비할 때, 어디까지 포함되는지 먼저 살펴보세요.", rows:[
+          ["고인 이송과 빈소 준비","현재 계신 곳에서 장례식장까지 운구 비용과 안치실 사용료를 확인하세요. 빈소는 예상 조문객 수에 맞춰 비교하세요."],
+          ["장례지도사와 의전 도우미","입관부터 발인까지 지도사가 함께하는 시간과 접객 도우미 인원, 연장 요금을 확인하세요."],
+          ["입관 용품과 발인 차량","관과 수의의 재질, 고인 전용 리무진과 유가족 버스의 포함 여부를 살펴보세요. 화장장에서 장지까지의 거리도 견적에 넣어 달라고 요청하세요."],
+          ["화장 예약과 장례 후 정리","화장 예약 담당자와 필요한 서류를 확인하세요. 유품 정리나 개장·이장 상담이 필요하면 별도 비용을 문의하세요."]], links:[["상품별 포함 내역","/cost/"],["장례 절차 보기","/funeral-guide/"]]},
+        { id:"resting-place", title:"장지 안내", photo:"/grove.jpg", alt:"햇살이 비치는 숲길", intro:"포항에서 출발하는 시간과 가족이 다시 찾아뵐 길을 함께 고려하세요.", rows:[
+          ["봉안당 · 납골당","유골함을 안치할 공간을 고를 때 개인단과 부부단의 차이, 안치 기간, 갱신 방법과 관리비를 비교하세요."],
+          ["자연장 · 수목장","나무나 잔디 주변에 모시는 방식입니다. 개별 추모 표식, 공동 구역 여부와 주차장에서 걸어가는 거리를 살펴보세요."],
+          ["매장 · 가족묘","기존 선산이나 공원묘지를 고려한다면 관리 주체에 안장 가능 여부와 준비 서류를 문의하세요. 묘역 조성비와 이후 관리비도 따로 확인하세요."],
+          ["포항에서 장지까지","우현·구룡포 화장장 이용 시 화장 종료 예상 시각을 확인한 뒤 장지 도착 시간을 조율하세요. 장지 사용료는 상조 예시 가격과 별도입니다."]],links:[["포항 화장장 찾기","/crematoria/"],["장사시설 검색 · e하늘","https://www.15774129.go.kr/"]]}
+      ].map(({id,title,photo,alt,intro,rows,links},index)=>
+        <section key={id} id={id} className="border-t border-stone-200 even:bg-[#f8f7f4]">
+          <Reveal className="mx-auto grid max-w-[1280px] items-center gap-8 px-6 py-14 lg:grid-cols-2 lg:gap-16 lg:px-12 lg:py-24">
+            <div className={index ? "lg:order-last" : ""}>
+              <img src={photo} alt={alt} loading="lazy" className="aspect-[2/1] w-full object-cover saturate-75 lg:aspect-[6/5]"/>
+            </div>
+            <div className="break-keep">
+              <p className="text-xs tracking-[.22em] text-[#89652d]">{index ? "RESTING PLACE" : "FUNERAL SERVICE"}</p>
+              <h2 className="mt-3 font-serif text-4xl">{title}</h2>
+              <p className="my-6 leading-7 text-slate-600">{intro}</p>
+              {rows.map(([label,body],i)=><details key={label} open={i===0} className="group border-t border-stone-300">
+                <summary className="flex items-center justify-between py-4 font-semibold">{label}<ChevronDown size={18} strokeWidth={1.25} className="transition group-open:rotate-180"/></summary>
+                <p className="pb-5 text-sm leading-7 text-slate-600">{body}</p>
+              </details>)}
+              <div className="mt-5 flex flex-wrap gap-5 text-sm">{links.map(([label,url])=><a key={url} href={url} className="border-b border-[#c5a059] pb-1">{label} ↗</a>)}</div>
+            </div>
+          </Reveal>
+        </section>)}
+    </div>
     <nav aria-label="장례 준비 안내" className="bg-[#131c26] text-white">
       <div className="mx-auto grid max-w-[1440px] grid-cols-2 py-3 md:grid-cols-4 lg:px-8">
         {[

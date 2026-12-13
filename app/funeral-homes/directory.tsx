@@ -14,12 +14,18 @@ export default function Directory() {
     }
   }, []);
   const normalize = (s:string) => s.replace(/\s|전문/g,"").toLowerCase();
-  const results = halls.filter(h => (area === "전체" || h.area === area) &&
-    normalize(h.name + h.address).includes(normalize(query)));
+  const words = query.trim().split(/\s+/).map(normalize);
+  const results = halls.filter(h => {
+    if (area !== "전체" && h.area !== area) return false;
+    const text = normalize(h.name + h.address);
+    return words.every(word => text.includes(word) ||
+      text.replace(/병원/g, "").includes(word) ||
+      (word.length > 3 && word.endsWith("장례식장") && text.includes(word.slice(0,-4))));
+  });
   return <>
     <div className="relative -mt-8 flex flex-wrap items-center gap-3 border border-slate-200 bg-white p-3 shadow-lg shadow-slate-900/5">
       <label className="flex min-w-0 grow items-center gap-3 px-2">
-        <Search size={20} strokeWidth={1.5} />
+        <Search size={20} strokeWidth={1.25} />
         <input type="search" className="min-w-0 grow py-2" aria-label="시설명 또는 주소 검색" placeholder="장례식장 이름 또는 주소 검색" value={query} onChange={e=>setQuery(e.target.value)} />
       </label>
       <div className="flex w-full bg-slate-100 p-1 sm:w-auto">
@@ -28,7 +34,10 @@ export default function Directory() {
       </div>
     </div>
     <p role="status" className="my-5 text-sm text-slate-600">{area} · {results.length}곳</p>
-    {!results.length && <button className="action" onClick={()=>{setQuery("");setArea("전체");}}>검색 초기화</button>}
+    {!results.length && <div className="border border-slate-200 bg-white p-8 text-center">
+      <p className="mb-4">일치하는 장례식장이 없습니다. 지역을 바꾸거나 이름 일부로 검색해 보세요.</p>
+      <button className="action" onClick={()=>{setQuery("");setArea("전체");}}>검색 초기화</button>
+    </div>}
     <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
       {results.map(h=><article key={h.slug} className="flex flex-col border border-[#dedfdc] bg-white p-5 transition hover:border-[#ba9756] hover:shadow-md">
         <a className="grow" href={"/funeral-homes/"+h.slug+"/"}>

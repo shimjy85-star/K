@@ -207,9 +207,9 @@ export default function Page() {
       <div className="mx-auto grid max-w-[1440px] grid-cols-2 py-3 md:grid-cols-4 lg:px-8">
         {[
           {Icon:BookOpen,label:"장례 절차 안내",href:"/funeral-guide/"},
-          {Icon:ScrollText,label:"빈소 현황 · 부고",href:"/funeral-homes/board/"},
+          {Icon:ScrollText,label:"포항 고인 찾기 · 빈소",href:"/funeral-homes/board/"},
           {Icon:MapPin,label:"장례식장 찾기",href:"/funeral-homes/"},
-          {Icon:Flame,label:"화장장 찾기",href:"/crematoria/"}
+          {Icon:Flame,label:"포항 화장장 찾기",href:"/crematoria/"}
         ].map(({Icon,label,href})=><a key={href} href={href} className="group flex items-center justify-center gap-3 border-white/10 py-4 text-sm transition hover:bg-white/5 even:border-l md:py-6 md:text-base md:[&+a]:border-l">
           <Icon className="text-[#e2c18b]" size={24} strokeWidth={1.25}/>{label}<ArrowUpRight className="ml-4 hidden text-white/50 transition group-hover:-translate-y-1 lg:block" size={17} strokeWidth={1.25}/>
         </a>)}

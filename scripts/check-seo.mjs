@@ -32,6 +32,11 @@ for (const path of reachable) {
   assert(desc && !descriptions.has(desc),path+" description");
   assert(desc.length <= 80,path+" description "+desc.length);
   for (const tag of ["title","description"]) assert(html.includes('property="og:'+tag+'" content="'),path+" og:"+tag);
+  const term = new Map([["/crematoria/", "포항 화장장"], ["/funeral-homes/board/", "포항 고인"]]).get(path);
+  if (term) {
+    const heading = html.match(/<h1[^>]*>([^<]+)/)?.[1];
+    assert([title, desc, heading].every(text => text?.includes(term)), path+" "+term);
+  }
   titles.add(title);
   descriptions.add(desc);
   for (const [,link] of html.matchAll(/<a\b[^>]*\bhref="([/#][^"]*)"/g)) {

@@ -18,7 +18,7 @@ export default function Homes() {
         </nav>
         <h1 className="font-serif mt-9 text-3xl md:text-4xl">포항 장례식장 찾기</h1>
         <p className="mt-3 text-sm leading-6 text-slate-300">북구와 남구 11곳의 위치를 확인하고 빈소에 직접 문의하세요.</p>
-        <a className="mt-5 inline-block bg-[#C5A059] px-5 py-3 text-sm font-semibold text-[#0F172A]" href="/funeral-homes/board/">빈소 현황·부고 7곳 한눈에 보기 ↗</a>
+        <a className="mt-5 inline-block bg-[#C5A059] px-5 py-3 text-sm font-semibold text-[#0F172A]" href="/funeral-homes/board/">포항 고인 찾기 · 7곳 빈소 현황 ↗</a>
         <a className="mt-4 inline-block px-5 py-3 text-sm underline underline-offset-4" href="/crematoria/">포항 화장장 찾기 ↗</a>
       </div>
     </header>

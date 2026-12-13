@@ -6,11 +6,11 @@ const guides = {
     index: 1, title: "포항 가족장 비용과 조문객별 견적",
     intro: "빈소를 마련하고 가까운 친지와 조문객을 맞는 경우의 비용입니다.",
     question: "조문객이 100명 정도라면 얼마인가요?",
-    answer: "실속 가족장에 도우미 2명을 추가하면 30만 원이 더해져 상조 비용은 290만 원입니다. 식대는 별도이므로 장례식장에 한 끼 단가와 최소 주문 수량을 확인하세요.",
+    answer: "절약형 기본가는 180만 원입니다. 접객 인력이 필요하면 추가 비용을 문의하거나 장례관리사 3명이 포함된 일반형 280만 원과 비교하세요. 식대는 별도이므로 장례식장에 한 끼 단가와 최소 주문 수량을 확인하세요.",
     other: "/cost/no-room/", link: "빈소 없이 가족끼리 보내는 경우",
   },
   "no-room": {
-    index: 0, title: "포항 무빈소 장례 비용과 진행 절차",
+    index: 2, title: "포항 무빈소 장례 비용과 진행 절차",
     intro: "조문객을 위한 빈소를 마련하지 않고 가족끼리 고인을 보내는 방식입니다.",
     question: "빈소를 쓰지 않으면 어디에서 작별하나요?",
     answer: "안치할 시설에 가족 면회와 입관 참관이 가능한지 먼저 문의하세요. 가족이 모일 장소와 시간을 정하고, 화장이나 매장 일정에 맞춰 발인 시각과 차량을 확인합니다. 빈소를 쓰지 않아도 안치실과 입관실 비용이 들 수 있습니다.",
@@ -26,7 +26,7 @@ export async function generateMetadata({params}: Props) {
   const {type} = await params;
   const guide = guides[type];
   const title = type === "family" ? "포항 가족장 비용 | 50명·100명 견적 비교" : "포항 무빈소 장례 비용 | 안치·입관·발인 절차";
-  const description = type === "family" ? "실속 가족장 상조 비용 예시로 50명 이하 260만 원, 100명 내외 290만 원을 비교하세요. 식대와 시설료 별도." : "포항 무빈소 가족장 상조 가격 예시 180만 원의 포함 품목과 별도 안치료·입관실 비용 확인 방법을 안내합니다.";
+  const description = type === "family" ? "포항 가족장 절약형 180만 원과 일반형 280만 원의 인력 구성과 조문객 수에 따른 별도 비용을 확인하세요." : "포항 무빈소 가족장 상조 가격 예시 120만 원의 포함 품목과 별도 안치료·입관실 비용 확인 방법을 안내합니다.";
   return {
     title: {absolute:title}, description, openGraph: {title, description, locale:"ko_KR"},
     ...(process.env.SITE_URL && {alternates:{canonical:new URL("/cost/"+type+"/",process.env.SITE_URL).href}}),
@@ -51,14 +51,13 @@ export default async function Cost({params}: Props) {
     <p className="leading-8">{[plan.staff,plan.vehicle,...plan.items].join(" · ")}</p>
     {type === "family" && <section className="my-7 bg-white p-5">
       <h2 className="font-serif text-xl">조문객 수에 따른 상조 비용 예시</h2>
-      {["50명 이하 · 기본 인력","100명 내외 · 도우미 2명 추가","200명 이상 · 도우미 4명 추가"].map((label,i)=>
-        <p key={label} className="mt-3 flex flex-wrap justify-between gap-2 border-t pt-3 text-sm">{label}<strong>{plan.price+i*30}만 원</strong></p>)}
+      <p className="mt-3">50명 이하의 소규모 조문은 절약형 180만 원을 기준으로 살펴보세요. 100명 이상이면 식사 인원과 접객 시간을 확인하고 일반형 280만 원과 비교하세요. 조문객 수만으로 추가 요금이 정해지지는 않습니다.</p>
       <a className="mt-4 inline-block underline" href="/cost/#facility-cost">포항의료원 시설료 따로 계산하기</a>
     </section>}
     <h2 className="font-serif mb-3 mt-9 text-xl">{guide.question}</h2>
     <p className="leading-8">{guide.answer}</p>
     <nav className="mt-8 grid gap-4 border-t pt-6 underline">
-      <a href="/cost/">포항 장례 비용 4가지 상품 비교</a>
+      <a href="/cost/">포항 장례 비용 3가지 상품 비교</a>
       <a href={guide.other}>{guide.link}</a><a href="/funeral-homes/">장례식장에 시설 비용 문의하기</a>
       <a href="/funeral-guide/">임종 전 준비와 장례 절차</a>
     </nav>

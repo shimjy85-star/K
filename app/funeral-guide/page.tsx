@@ -45,7 +45,7 @@ export default function Guide() {
     <nav className="my-8 grid gap-4 underline">
       <a href="/cost/family/">조문을 받는 가족장 비용과 인력 구성</a>
       <a href="/cost/no-room/">무빈소 장례 비용과 입관 절차</a>
-      <a href="/cost/">상조 상품 4종 가격 비교</a>
+      <a href="/cost/">상조 상품 3종 가격 비교</a>
     </nav>
     <p className="text-sm text-slate-600">지역 시설 이용 절차 참고 · <a className="underline" href="https://web9.pmc.or.kr/front/funeral/guide.do">포항의료원 장례식장 이용 안내</a></p>
   </main>;

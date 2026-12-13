@@ -11,7 +11,7 @@ const BRAND = { name: process.env.NEXT_PUBLIC_BRAND_NAME || "포항 장례 비�
 import { Directions } from "./components/directions";
 import { plans } from "./lib/plans";
 import { halls, venueMap } from "./lib/halls";
-const guests = [{ name: "50명 이하", price: 0, detail: "기본 인력" }, { name: "100명 내외", price: 30, detail: "도우미 2명 추가" }, { name: "200명 이상", price: 60, detail: "도우미 4명 추가" }];
+const guests = [{ name: "50명 이하" }, { name: "100명 내외" }, { name: "200명 이상" }];
 
 const money = (value: number) => `${value.toLocaleString("ko-KR")}만 원`;
 
@@ -41,11 +41,11 @@ export default function Page() {
   const calling = useRef(false);
   useEffect(() => { captureAttribution();
     const selected = new URLSearchParams(location.search).get("plan");
-    if (selected === "no-room") setPlan(0); }, []);
+    if (selected === "no-room") setPlan(2); else if (selected === "standard") setPlan(0); }, []);
   const chosen = plans[plan];
-  const total = chosen.price + guests[guest].price;
+  const total = chosen.price;
   const selectionKey = `${plan}:${guest}:${burial}`;
-  const estimateMeta = { plan: chosen.name, guest: guests[guest].name, burial: burial === 0 ? "화장" : "매장", base_amount_krw: chosen.price * 10000, extra_amount_krw: guests[guest].price * 10000, total_amount_krw: total * 10000 };
+  const estimateMeta = { plan: chosen.name, guest: plan === 2 ? "무빈소" : guests[guest].name, burial: burial === 0 ? "화장" : "매장", base_amount_krw: chosen.price * 10000, extra_amount_krw: 0, total_amount_krw: total * 10000 };
   const navigation = [["장례서비스", "services"], ["장지 안내", "resting-place"], ["빈소 현황", "/funeral-homes/board/"], ["상조 가격 안내", "/cost/"], ["장례식장 찾기", "/funeral-homes/"], ["화장장 찾기", "/crematoria/"], ["1분 예상견적", "estimate"], ["계약 전 확인", "philosophy"]];
   const call = async (event: EventType = "phone_click") => {
     if (!BRAND.phone) { setNotice(true); return; }
@@ -100,7 +100,7 @@ export default function Page() {
         .memorial div.mt-8{display:none}
         .price-panel{order:1;padding:18px 16px 22px}
         .price-panel p{font-size:12px;margin-bottom:10px}
-        .price-panel a{padding:10px 14px}
+        .price-panel a{padding:12px 3px;text-align:center} .price-panel a span{font-size:12px;justify-content:center} .price-panel svg{display:none} .price-panel strong{font-size:17px}
         .price-panel strong{margin-top:3px}
         
       }
@@ -145,7 +145,7 @@ export default function Page() {
     </section>
     <section aria-label="상조 기본 가격 예시" className="price-panel w-full mx-auto max-w-[1280px] px-6 pt-16 lg:px-12">
       <p className="mb-4 text-sm">상조 기본 가격 예시 <span className="text-xs text-slate-600">· 시설료, 식대, 화장료, 장지 비용 별도</span></p>
-      <div className="grid grid-cols-2 gap-px bg-stone-200 md:grid-cols-4">{plans.map((item,i)=>
+      <div className="grid grid-cols-3 gap-px bg-stone-200">{plans.map((item,i)=>
         <a key={item.name} href="#estimate" onClick={()=>setPlan(i)} className="group bg-white p-4 transition hover:bg-[#f4ecdf] md:p-7">
           <span className="flex items-center justify-between text-sm">{item.name}<ArrowRight size={16} strokeWidth={1.25} className="transition group-hover:translate-x-1"/></span>
           <strong className="mt-2 block font-serif text-xl font-medium md:text-3xl">{money(item.price)}</strong>
@@ -155,19 +155,19 @@ export default function Page() {
 
     <section id="estimate" className="mx-auto max-w-[1280px] px-6 pb-20 pt-14 lg:px-12">
       <Reveal><p className="eyebrow text-[10px] font-semibold tracking-[.25em] text-[#9b783d]">01 / TRANSPARENT PRICING</p><div className="mt-5 flex flex-wrap items-end justify-between gap-6"><div><h2 className="font-serif text-3xl leading-relaxed tracking-tight lg:text-[38px]">포항 가족장 비용과<br className="sm:hidden" /> 무빈소 장례 가격 계산</h2><p className="mt-5 max-w-2xl text-sm leading-7 text-[#64748B]">전화 상담 전, 원하시는 장례 형태를 선택해 보세요.<br />예상 서비스 비용과 포함 내역을 바로 확인하실 수 있습니다.</p></div><span className="border-b border-[#C5A059] pb-2 text-xs text-[#9b783d]">시설료와 식대는 별도</span></div></Reveal>
-      <nav className="mt-6 flex flex-wrap gap-4 text-sm [&>a]:border-b [&>a]:border-[#b19464] [&>a]:pb-1"><a href="/cost/">포항 장례 가격 4종 비교</a><a href="/cost/family/">가족장 비용과 조문객별 견적</a><a href="/cost/no-room/">무빈소 장례 절차와 비용</a></nav>
+      <nav className="mt-6 flex flex-wrap gap-4 text-sm [&>a]:border-b [&>a]:border-[#b19464] [&>a]:pb-1"><a href="/cost/">포항 장례 가격 3종 비교</a><a href="/cost/family/">가족장 비용과 조문객별 견적</a><a href="/cost/no-room/">무빈소 장례 절차와 비용</a></nav>
       <div className="mt-12 grid items-start gap-10 lg:grid-cols-[1.35fr_1fr] lg:gap-16">
         <Reveal className="space-y-10">
-          <fieldset><legend className="mb-5 text-sm font-semibold"><span className="mr-3 text-[#a68142]">01</span>장례 형태를 선택해 주세요</legend><div className="grid grid-cols-1 gap-3 sm:grid-cols-2">{plans.map((item, i) => <button key={item.name} type="button" aria-pressed={plan === i} onClick={() => setPlan(i)} className={`relative border p-5 text-left transition-colors ${plan === i ? "border-[#0F172A] bg-[#0F172A] text-white" : "border-[#E2E8F0] bg-white hover:border-[#C5A059]"}`}><span className="flex items-center justify-between text-sm font-semibold">{item.name}{plan === i && <Check size={16} strokeWidth={1.25} className="text-[#C5A059]" />}</span><span className={`mt-2 block text-[11px] ${plan === i ? "text-slate-400" : "text-[#64748B]"}`}>{item.caption}</span><span className="mt-5 block text-xl tracking-tight">{money(item.price)}</span></button>)}</div></fieldset>
-          <fieldset><legend className="mb-5 text-sm font-semibold"><span className="mr-3 text-[#a68142]">02</span>예상 조문객 규모</legend><div className="grid grid-cols-3 gap-2">{guests.map((item, i) => <button key={item.name} type="button" aria-pressed={guest === i} onClick={() => setGuest(i)} className={`border px-2 py-4 text-center transition-colors ${guest === i ? "border-[#a68142] bg-[#C5A059]/10" : "border-[#E2E8F0] bg-white hover:border-[#C5A059]"}`}><span className="block text-xs font-semibold sm:text-sm">{item.name}</span><span className="mt-2 block text-[11px] text-[#9b783d]">+{money(item.price)}</span><span className="mt-1 block text-[10px] text-[#64748B]">{item.detail}</span></button>)}</div>{plan === 0 && <p className="mt-3 text-xs leading-5 text-[#64748B]">무빈소 가족장은 조문 접객이 없는 구성입니다. 규모 선택 시 도우미 인력만 추가되며, 빈소·접객 서비스는 포함되지 않습니다.</p>}</fieldset>
+          <fieldset><legend className="mb-5 text-sm font-semibold"><span className="mr-3 text-[#a68142]">01</span>장례 형태를 선택해 주세요</legend><div className="grid grid-cols-1 gap-3 sm:grid-cols-3">{plans.map((item, i) => <button key={item.name} type="button" aria-pressed={plan === i} onClick={() => setPlan(i)} className={`relative border p-5 text-left transition-colors ${plan === i ? "border-[#0F172A] bg-[#0F172A] text-white" : "border-[#E2E8F0] bg-white hover:border-[#C5A059]"}`}><span className="flex items-center justify-between text-sm font-semibold">{item.name}{plan === i && <Check size={16} strokeWidth={1.25} className="text-[#C5A059]" />}</span><span className={`mt-2 block text-[11px] ${plan === i ? "text-slate-400" : "text-[#64748B]"}`}>{item.caption}</span><span className="mt-5 block text-xl tracking-tight">{money(item.price)}</span></button>)}</div></fieldset>
+          <fieldset><legend className="mb-5 text-sm font-semibold"><span className="mr-3 text-[#a68142]">02</span>예상 조문객 규모</legend><div className="grid grid-cols-3 gap-2">{plan !== 2 && guests.map((item, i) => <button key={item.name} type="button" aria-pressed={guest === i} onClick={() => setGuest(i)} className={`border px-2 py-4 text-center transition-colors ${guest === i ? "border-[#a68142] bg-[#C5A059]/10" : "border-[#E2E8F0] bg-white hover:border-[#C5A059]"}`}><span className="block text-xs font-semibold sm:text-sm">{item.name}</span></button>)}</div><p className="mt-3 text-xs leading-5 text-slate-600">{plan === 2 ? "무빈소는 조문 접객이 없습니다." : "추가 장례관리사와 식대는 별도 문의해 주세요."} 조문객 수는 상담용이며 기본 가격에 반영되지 않습니다.</p></fieldset>
           <fieldset><legend className="mb-5 text-sm font-semibold"><span className="mr-3 text-[#a68142]">03</span>장법 선택</legend><div className="grid grid-cols-2 gap-3">{["화장", "매장"].map((label, i) => <button key={label} type="button" aria-pressed={burial === i} onClick={() => setBurial(i)} className={`border p-4 text-left ${burial === i ? "border-[#a68142] bg-[#C5A059]/10" : "border-[#E2E8F0] bg-white"}`}><span className="flex items-center gap-2 text-sm"><span className={`h-3 w-3 rounded-full border ${burial === i ? "border-[#a68142] bg-[#a68142] ring-2 ring-[#F8F7F4] ring-offset-1" : "border-slate-300"}`} />{label}</span><span className="mt-2 block text-[10px] text-[#64748B]">{i === 0 ? "포항 지역 화장시설 절차 안내" : "장지 의전 지원"}</span></button>)}</div></fieldset>
           <div><button type="button" onClick={() => void finishEstimate()} disabled={recording || completed === selectionKey} className="w-full border border-[#0F172A] px-5 py-4 text-sm font-medium disabled:opacity-50">{recording ? "견적 기록 중…" : completed === selectionKey ? "견적 확인 완료" : "선택한 견적으로 계산 완료"}</button><p role="status" className="mt-3 text-xs leading-6 text-[#64748B]">{estimateStatus?.key === selectionKey ? estimateStatus.message : ""}</p></div>
         </Reveal>
         <Reveal className="border border-[#E2E8F0] bg-white shadow-[0_16px_60px_-35px_rgba(15,23,42,.25)] lg:sticky lg:top-32">
-          <div className="h-1 bg-[#C5A059]" /><div className="p-7 sm:p-9"><div className="flex items-center justify-between"><span className="text-[10px] tracking-[.2em] text-[#64748B]">YOUR ESTIMATE</span><Flower2 size={22} strokeWidth={1.25} className="text-[#C5A059]" /></div><h3 className="font-serif mt-6 text-2xl">가족의 선택을 담은 견적</h3><p className="mt-2 text-xs text-[#64748B]">{chosen.name} · {guests[guest].name} · {burial === 0 ? "화장" : "매장"}</p>
-          <div className="my-7 border-y border-dashed border-slate-300 py-6"><p className="text-xs text-[#64748B]">예상 상조 서비스 금액 <span className="text-[10px]">(부가세 포함 예시)</span></p><p aria-live="polite" aria-atomic="true" className="mt-3 text-[43px] font-medium tracking-[-.06em] text-[#0F172A]">{total.toLocaleString("ko-KR")}<span className="ml-2 text-lg font-normal tracking-normal">만 원</span></p><div className="mt-5 flex justify-between text-xs text-[#64748B]"><span>기본 상품</span><span>{money(chosen.price)}</span></div><div className="mt-3 flex justify-between text-xs text-[#64748B]"><span>추가 도우미 인력</span><span>+{money(guests[guest].price)}</span></div></div>
-          <p className="mb-4 text-xs font-semibold">선택하신 구성에 포함됩니다</p><ul className="space-y-3">{[...chosen.items, chosen.staff, chosen.vehicle, burial === 0 ? "화장 예약 및 행정 절차 안내" : "장지 이동 및 하관 절차 안내", ...(guest ? [guests[guest].detail] : [])].map(item => <li key={item} className="flex items-start gap-2 text-xs leading-5 text-[#64748B]"><Check size={14} strokeWidth={1.25} className="mt-0.5 shrink-0 text-[#a68142]" />{item}</li>)}</ul>
-          <div className="mt-7 bg-[#F8F7F4] p-4 text-[10px] leading-5 text-[#64748B]">별도 비용: 빈소·안치실 등 시설 사용료, 접객 음식, 화장료, 장지 비용. 차량 거리·인력 시간 등 상세 조건은 상담 시 확정합니다. 위 금액은 전체 장례 총비용이 아닙니다.</div><button type="button" onClick={() => void call("consult_request")} className="mt-6 flex w-full items-center justify-between bg-[#0F172A] px-5 py-5 text-xs font-medium text-white transition-colors hover:bg-[#26334a]">이 견적으로 무료 사전상담 신청<ArrowRight size={16} strokeWidth={1.25} /></button><p className="mt-3 text-center text-[10px] text-[#64748B]">상담 신청은 전화 연결로 진행됩니다.</p></div>
+          <div className="h-1 bg-[#C5A059]" /><div className="p-7 sm:p-9"><div className="flex items-center justify-between"><span className="text-[10px] tracking-[.2em] text-[#64748B]">YOUR ESTIMATE</span><Flower2 size={22} strokeWidth={1.25} className="text-[#C5A059]" /></div><h3 className="font-serif mt-6 text-2xl">가족의 선택을 담은 견적</h3><p className="mt-2 text-xs text-[#64748B]">{chosen.name} · {burial === 0 ? "화장" : "매장"}</p>
+          <div className="my-7 border-y border-dashed border-slate-300 py-6"><p className="text-xs text-[#64748B]">예상 상조 서비스 금액 <span className="text-[10px]">(부가세 포함 예시)</span></p><p aria-live="polite" aria-atomic="true" className="mt-3 text-[43px] font-medium tracking-[-.06em] text-[#0F172A]">{total.toLocaleString("ko-KR")}<span className="ml-2 text-lg font-normal tracking-normal">만 원</span></p><div className="mt-5 flex justify-between text-xs text-[#64748B]"><span>기본 상품</span><span>{money(chosen.price)}</span></div><div className="mt-3 flex justify-between text-xs text-[#64748B]"><span>상담 기준</span><span>{plan === 2 ? "무빈소" : guests[guest].name}</span></div></div>
+          <p className="mb-4 text-xs font-semibold">기본 구성 예시</p><ul className="space-y-3">{[...chosen.items, chosen.staff, chosen.vehicle].map(item => <li key={item} className="flex items-start gap-2 text-xs leading-5 text-[#64748B]"><Check size={14} strokeWidth={1.25} className="mt-0.5 shrink-0 text-[#a68142]" />{item}</li>)}</ul>
+          <div className="mt-7 bg-[#F8F7F4] p-4 text-[10px] leading-5 text-[#64748B]">{burial === 1 && "화장용 구성으로 매장 시 관과 비용을 재확인하세요. "}도로비 별도. {plan !== 2 && "리무진은 1차 화장장까지 운행합니다. "} 별도 비용: 빈소·안치실 등 시설 사용료, 접객 음식, 화장료, 장지 비용. 차량 거리·인력 시간 등 상세 조건은 상담 시 확정합니다. 위 금액은 전체 장례 총비용이 아닙니다.</div><button type="button" onClick={() => void call("consult_request")} className="mt-6 flex w-full items-center justify-between bg-[#0F172A] px-5 py-5 text-xs font-medium text-white transition-colors hover:bg-[#26334a]">이 견적으로 무료 사전상담 신청<ArrowRight size={16} strokeWidth={1.25} /></button><p className="mt-3 text-center text-[10px] text-[#64748B]">상담 신청은 전화 연결로 진행됩니다.</p></div>
         </Reveal>
       </div>
     </section>
@@ -236,8 +236,8 @@ export default function Page() {
         <select aria-label="상담 장례 형태" className="min-w-0 flex-1 bg-white px-3 py-3 text-sm text-slate-900" value={plan} onChange={e=>setPlan(Number(e.target.value))}>
           {plans.map((item,i)=><option key={item.name} value={i}>{item.name} · {money(item.price)} 예시</option>)}
         </select>
-        <select aria-label="상담 조문객 수" className="min-w-0 flex-1 bg-white px-3 py-3 text-sm text-slate-900" value={guest} onChange={e=>setGuest(Number(e.target.value))}>
-          {guests.map((item,i)=><option key={item.name} value={i}>조문객 {item.name}</option>)}
+        <select aria-label="상담 조문객 수" className="min-w-0 flex-1 bg-white px-3 py-3 text-sm text-slate-900" disabled={plan === 2} value={plan === 2 ? -1 : guest} onChange={e=>setGuest(Number(e.target.value))}>
+          {plan === 2 && <option value={-1}>조문 접객 없음</option>}{guests.map((item,i)=><option key={item.name} value={i}>조문객 {item.name}</option>)}
         </select>
         <a href="#estimate" className="shrink-0 border border-white/50 px-4 py-3 text-sm">견적 보기</a>
         <a {...phoneLink} className="shrink-0 bg-[#e9c387] px-4 py-3 text-sm font-bold text-black">전화 {BRAND.phoneLabel}</a>

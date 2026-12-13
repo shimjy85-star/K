@@ -34,7 +34,7 @@ export function BlogPlanner({token}:{token:string}){
       set(post);say("관리자 원고에 저장했습니다. 네이버에는 발행되지 않습니다.");
     }catch(e){say(e instanceof Error?e.message:"저장 오류")}finally{wait(false)}
   }
-  const target=new URL(p.destination,"https://pohang-yewon.pohang-yewon.workers.dev");
+  const target=new URL(p.destination,"https://pojmo.pohang-yewon.workers.dev");
   const destination=target.pathname+target.hash;
   if(!target.search) target.search="?utm_source=naver_blog&utm_medium=referral&utm_campaign=post_"+p.id;
   const link=p.id?target.href:"";

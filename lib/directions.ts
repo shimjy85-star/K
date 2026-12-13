@@ -19,7 +19,7 @@ const locations: Record<string, [number, number]> = {
 export function directions(hall:{slug:string;name:string}) {
   const [lat,lng]=locations[hall.slug];
   const name=encodeURIComponent(hall.name);
-  const origin="https://pohang-yewon.pohang-yewon.workers.dev";
+  const origin="https://pojmo.pohang-yewon.workers.dev";
   return [
     {id:"kakao",label:"카카오맵",app:`kakaomap://route?ep=${lat},${lng}&by=car`,
       web:`https://map.kakao.com/link/to/${name},${lat},${lng}`},

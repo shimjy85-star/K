@@ -2,7 +2,7 @@
 import {useEffect,useState} from "react";
 import {api,adminHeaders} from "../lib/api-client";
 
-const destinations = {"/":"홈","/cost/":"가격 비교","/cost/#facility-cost":"시설료 계산","/cost/family/":"가족장","/cost/no-room/":"무빈소","/funeral-guide/":"준비 목록","/funeral-homes/":"장례식장","/funeral-homes/stmary/":"포항성모병원"};
+const destinations = {"/crematoria/":"포항 화장장","/funeral-homes/board/":"빈소 현황","/funeral-homes/semyung/":"세명기독병원","/":"홈","/cost/":"가격 비교","/cost/#facility-cost":"시설료 계산","/cost/family/":"가족장","/cost/no-room/":"무빈소","/funeral-guide/":"준비 목록","/funeral-homes/":"장례식장","/funeral-homes/stmary/":"포항성모병원"};
 const empty={title:"",keyword:"",planned:"",destination:"/cost/",draft:"",published_url:""};
 type Post=typeof empty & {id?:number;revision?:number};
 const state=(p:Post)=>p.published_url?"발행 기록":p.draft?"초안":"기획";

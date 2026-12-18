@@ -27,7 +27,7 @@ Copy-Item .env.example .env.local
 node scripts/local-key.mjs
 ```
 
-기본 상담번호는 010-8258-5533입니다. 변경하려면 .env.local의 NEXT_PUBLIC_PHONE을 설정한 뒤 다시 빌드하세요.
+기본 상담번호는 010-3334-1317입니다. 변경하려면 .env.local의 NEXT_PUBLIC_PHONE을 설정한 뒤 다시 빌드하세요.
 
 `.dev.vars`의 ADMIN_TOKEN은 최초 미리보기에서 자동 생성됩니다. 기존 파일은 유지하므로 직접 만든 파일에는 32~512자 무작위 키를 설정하세요. 비밀키에는 `NEXT_PUBLIC_`를 붙이지 마세요. 관리자 키는 관리자 화면에서만 입력하며 브라우저 저장소에 보관하지 않습니다. 운영에는 HTTPS를 사용하세요.
 

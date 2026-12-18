@@ -3,7 +3,7 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: { default: "포항 장례 비용 안내 | 가족장·무빈소 장례 가격", template: "%s | 포항 장례 비용 안내" },
-  description: "포항 장례 비용 예시 | 무빈소 120만 원, 절약형 180만 원, 일반형 280만 원. 상담 010-8258-5533.",
+  description: "포항 장례 비용 예시 | 무빈소 120만 원, 절약형 180만 원, 일반형 280만 원. 상담 010-3334-1317.",
 };
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return <html lang="ko"><head>

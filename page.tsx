@@ -8,7 +8,7 @@ import { motion, useReducedMotion } from "framer-motion";
 import { ArrowDown, ArrowRight, ArrowUpRight, Check, ChevronDown, Flower2, BookOpen, ScrollText, Flame, MapPin, Menu, Phone, ShieldCheck, X } from "lucide-react";
 
 // 실제 운영 정보로 교체한 후 공개하세요. 번호가 없으면 연결되지 않도록 처리합니다.
-const BRAND = { name: process.env.NEXT_PUBLIC_BRAND_NAME || "포항 장례 비용 안내", phone: process.env.NEXT_PUBLIC_PHONE || "010-8258-5533", phoneLabel: process.env.NEXT_PUBLIC_PHONE || "010-8258-5533", director: "성명 등록 예정" };
+const BRAND = { name: process.env.NEXT_PUBLIC_BRAND_NAME || "포항 장례 비용 안내", phone: process.env.NEXT_PUBLIC_PHONE || "010-3334-1317", phoneLabel: process.env.NEXT_PUBLIC_PHONE || "010-3334-1317", director: "성명 등록 예정" };
 import { Directions } from "./components/directions";
 import { plans } from "./lib/plans";
 import { halls, venueMap } from "./lib/halls";

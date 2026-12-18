@@ -8,7 +8,7 @@ export default function Page() {
   };
   return <><script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(website).replaceAll("<", "\\u003c")}} /><Home /></>;
 }
-const description = "포항 장례 비용 예시 | 무빈소 120만 원, 절약형 180만 원, 일반형 280만 원. 상담 010-8258-5533";
+const description = "포항 장례 비용 예시 | 무빈소 120만 원, 절약형 180만 원, 일반형 280만 원. 상담 010-3334-1317";
 export const metadata = {
   description,
   openGraph: {
